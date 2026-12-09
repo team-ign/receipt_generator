@@ -57,9 +57,6 @@
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" onclick="confirmResetModal()" class="px-3.5 py-2 rounded-lg border border-[#dcd8d0] bg-white hover:bg-[#f0eee9] text-sm font-medium text-[#2b2b2b] transition cursor-pointer">
-          ล้างฟอร์มใหม่
-        </button>
         <button type="button" onclick="openConsentLandscapeModal()" class="px-4 py-2 rounded-lg border-2 border-[#065f46] bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] text-sm font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
           ใบยินยอมทำหัตถการ (แนวนอน)
@@ -100,6 +97,14 @@
         </div>
       </section>
 
+      <!-- Big Reset / Start New Receipt Button -->
+      <div>
+        <button type="button" onclick="confirmResetModal()"
+          class="w-full py-3.5 px-5 rounded-xl border-2 border-[#7f1d1d]/30 bg-white hover:bg-[#fef2f2] hover:border-[#7f1d1d] text-[#7f1d1d] font-bold text-base shadow-sm transition flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.99]">
+          <span>♻️ เริ่มทำใบเสร็จใบใหม่</span>
+        </button>
+      </div>
+
       <!-- 2. ข้อมูลผู้รับบริการ -->
       <section class="bg-white border border-[#dcd8d0] rounded-xl p-4 shadow-sm">
         <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#f0eee9]">
@@ -112,7 +117,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <!-- Search Bar + Receipt NO. -->
           <div class="sm:col-span-8 relative search-wrap">
-            <label class="block text-xs font-bold text-amber-900 mb-1">ค้นหาคนไข้ (พิมพ์ HN, ชื่อ-นามสกุล, CID หรือเบอร์โทร แล้วกด Enter เลือกคนแรก)</label>
+            <label class="block text-xs font-bold text-amber-900 mb-1">ค้นหาคนไข้ (พิมพ์ HN, ชื่อ, CID, เบอร์โทร ใช้ลูกศร ↑↓ เลื่อนและกด Enter)</label>
             <input type="text" id="patientSearch" placeholder="เช่น 67xxxxx หรือ Junpen..." autocomplete="off"
               class="w-full px-3 py-2 text-sm rounded-lg border-2 border-amber-400 bg-amber-100/80 text-[#2b2b2b] placeholder-amber-800/60 focus:bg-amber-50 focus:outline-none focus:border-amber-500 shadow-xs" />
             <div id="searchResults" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-[#dcd8d0] rounded-xl shadow-lg max-h-60 overflow-y-auto z-40"></div>
@@ -259,11 +264,11 @@
   <!-- Custom Confirm Modal -->
   <div id="confirmModal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-xl border border-[#dcd8d0] max-w-sm w-full p-5 shadow-xl">
-      <h3 class="font-bold text-base text-[#2b2b2b]">ยืนยันการล้างข้อมูล</h3>
-      <p class="text-sm text-[#6e6b64] mt-1">ต้องการล้างข้อมูลคนไข้และรายการทั้งหมดเพื่อเริ่มใบเสร็จใหม่ใช่หรือไม่?</p>
+      <h3 class="font-bold text-base text-[#2b2b2b]">♻️ เริ่มทำใบเสร็จใบใหม่</h3>
+      <p class="text-sm text-[#6e6b64] mt-1">ต้องการล้างข้อมูลคนไข้และรายการทั้งหมดเพื่อเริ่มทำใบเสร็จใบใหม่ใช่หรือไม่?</p>
       <div class="flex justify-end gap-2 mt-4">
         <button type="button" onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg border border-[#dcd8d0] text-sm hover:bg-[#f0eee9] cursor-pointer">ยกเลิก</button>
-        <button type="button" onclick="executeResetReceipt()" class="px-3.5 py-1.5 rounded-lg bg-[#7f1d1d] text-white text-sm font-semibold hover:bg-[#631515] cursor-pointer">ล้างข้อมูล</button>
+        <button type="button" onclick="executeResetReceipt()" class="px-3.5 py-1.5 rounded-lg bg-[#7f1d1d] text-white text-sm font-semibold hover:bg-[#631515] cursor-pointer">เริ่มใบใหม่</button>
       </div>
     </div>
   </div>
@@ -546,6 +551,7 @@
   let selectedPatientObj = null;
   let isAppInitialized = false;
   let currentFilteredPatients = [];
+  let activeSearchIndex = 0;
 
   // Cookie Helpers for Seacon Receipt No.
   function setCookie(name, value, days = 365) {
@@ -567,6 +573,22 @@
     if (!clean) return;
     setCookie("clinic_seacon_last_no", clean, 365);
     localStorage.setItem("clinic_seacon_last_no", clean);
+  }
+
+  function getCurrentYYMMPrefix() {
+    const now = new Date();
+    const yy = String(now.getFullYear() + 543).slice(-2);
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    return `${yy}${mm}`;
+  }
+
+  function getNextReceiptNoForCurrentMonth() {
+    const prefix = getCurrentYYMMPrefix();
+    const saved = getSavedSeaconNo().trim();
+    if (saved && saved.startsWith(prefix)) {
+      return incrementReceiptNoStr(saved);
+    }
+    return `${prefix}0001`;
   }
 
   // ==========================================
@@ -722,16 +744,6 @@
   }
 
   async function handleReloadPatients() {
-    if (currentBranch === "seacon") {
-      const noInput = document.getElementById("receiptNo");
-      const currentVal = noInput.value.trim() || getSavedSeaconNo();
-      if (currentVal) {
-        const nextVal = incrementReceiptNoStr(currentVal);
-        noInput.value = nextVal;
-        saveSeaconNo(nextVal);
-        noInput.classList.remove("border-red-500", "bg-red-50");
-      }
-    }
     await loadPatientsCSV(true);
   }
 
@@ -850,15 +862,81 @@
   const searchInput = document.getElementById("patientSearch");
   const resultsBox = document.getElementById("searchResults");
 
+  function renderSearchDropdown() {
+    if (currentFilteredPatients.length === 0) {
+      resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-[#6e6b64]">ไม่พบข้อมูลที่ตรงกับ "${escapeHtml(searchInput.value)}"</div>`;
+      resultsBox.classList.remove("hidden");
+      return;
+    }
+
+    resultsBox.innerHTML = currentFilteredPatients.map((p, idx) => {
+      const displayName = p.ThName || p.EngName || "-";
+      const subName = p.ThName && p.EngName ? ` (${p.EngName})` : "";
+      const isHighlighted = idx === activeSearchIndex;
+      return `
+        <div class="search-item px-3 py-2 border-b border-[#f0eee9] ${isHighlighted ? "bg-amber-200/80 ring-1 ring-inset ring-amber-400" : "hover:bg-[#f7f6f2]"} cursor-pointer transition" data-idx="${idx}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-sm font-semibold text-[#2b2b2b]">HN: ${escapeHtml(p.HN || "-")} — ${escapeHtml(displayName)}${escapeHtml(subName)}</div>
+            ${isHighlighted ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500 text-white font-semibold shrink-0">Enter เพื่อเลือก</span>` : ""}
+          </div>
+          <div class="text-xs text-[#6e6b64]">CID: ${escapeHtml(p.CID || "-")} | โทร: ${escapeHtml(p.PhoneNumber || "-")}</div>
+        </div>
+      `;
+    }).join("");
+
+    resultsBox.querySelectorAll(".search-item[data-idx]").forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        activeSearchIndex = Number(el.dataset.idx);
+        updateSearchHighlightOnly();
+      });
+      el.addEventListener("click", () => {
+        const p = currentFilteredPatients[Number(el.dataset.idx)];
+        if (p) {
+          fillPatientData(p);
+          resultsBox.classList.add("hidden");
+          searchInput.value = "";
+          currentFilteredPatients = [];
+          activeSearchIndex = 0;
+        }
+      });
+    });
+
+    resultsBox.classList.remove("hidden");
+    scrollActiveSearchItemIntoView();
+  }
+
+  function updateSearchHighlightOnly() {
+    const items = resultsBox.querySelectorAll(".search-item[data-idx]");
+    items.forEach((el, idx) => {
+      const badge = el.querySelector(".enter-badge-slot");
+      if (idx === activeSearchIndex) {
+        el.classList.add("bg-amber-200/80", "ring-1", "ring-inset", "ring-amber-400");
+        el.classList.remove("hover:bg-[#f7f6f2]");
+      } else {
+        el.classList.remove("bg-amber-200/80", "ring-1", "ring-inset", "ring-amber-400");
+        el.classList.add("hover:bg-[#f7f6f2]");
+      }
+    });
+    renderSearchDropdown();
+  }
+
+  function scrollActiveSearchItemIntoView() {
+    const activeEl = resultsBox.querySelector(`.search-item[data-idx="${activeSearchIndex}"]`);
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: "nearest" });
+    }
+  }
+
   searchInput.addEventListener("input", () => {
     const q = searchInput.value.trim().toLowerCase();
     if (!q) {
       currentFilteredPatients = [];
+      activeSearchIndex = 0;
       resultsBox.classList.add("hidden");
       return;
     }
 
-    const matches = patients.filter(p => {
+    currentFilteredPatients = patients.filter(p => {
       return (
         (p.HN && p.HN.toLowerCase().includes(q)) ||
         (p.ThName && p.ThName.toLowerCase().includes(q)) ||
@@ -868,51 +946,33 @@
       );
     }).slice(0, 25);
 
-    currentFilteredPatients = matches;
-
-    if (matches.length === 0) {
-      resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-[#6e6b64]">ไม่พบข้อมูลที่ตรงกับ "${escapeHtml(searchInput.value)}"</div>`;
-      resultsBox.classList.remove("hidden");
-      return;
-    }
-
-    resultsBox.innerHTML = matches.map((p, idx) => {
-      const displayName = p.ThName || p.EngName || "-";
-      const subName = p.ThName && p.EngName ? ` (${p.EngName})` : "";
-      const isTop = idx === 0;
-      return `
-        <div class="search-item px-3 py-2 border-b border-[#f0eee9] ${isTop ? "bg-amber-50/90" : "hover:bg-[#f7f6f2]"} cursor-pointer transition" data-idx="${idx}">
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-sm font-semibold text-[#2b2b2b]">HN: ${escapeHtml(p.HN || "-")} — ${escapeHtml(displayName)}${escapeHtml(subName)}</div>
-            ${isTop ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 font-semibold shrink-0">Enter เพื่อเลือก</span>` : ""}
-          </div>
-          <div class="text-xs text-[#6e6b64]">CID: ${escapeHtml(p.CID || "-")} | โทร: ${escapeHtml(p.PhoneNumber || "-")}</div>
-        </div>
-      `;
-    }).join("");
-
-    resultsBox.querySelectorAll(".search-item[data-idx]").forEach(el => {
-      el.addEventListener("click", () => {
-        const p = matches[Number(el.dataset.idx)];
-        fillPatientData(p);
-        resultsBox.classList.add("hidden");
-        searchInput.value = "";
-        currentFilteredPatients = [];
-      });
-    });
-
-    resultsBox.classList.remove("hidden");
+    activeSearchIndex = 0;
+    renderSearchDropdown();
   });
 
   searchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
+    if (currentFilteredPatients.length === 0) return;
+
+    if (e.key === "ArrowDown") {
       e.preventDefault();
-      if (currentFilteredPatients.length > 0) {
-        fillPatientData(currentFilteredPatients[0]);
+      activeSearchIndex = (activeSearchIndex + 1) % currentFilteredPatients.length;
+      renderSearchDropdown();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      activeSearchIndex = (activeSearchIndex - 1 + currentFilteredPatients.length) % currentFilteredPatients.length;
+      renderSearchDropdown();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const chosen = currentFilteredPatients[activeSearchIndex] || currentFilteredPatients[0];
+      if (chosen) {
+        fillPatientData(chosen);
         resultsBox.classList.add("hidden");
         searchInput.value = "";
         currentFilteredPatients = [];
+        activeSearchIndex = 0;
       }
+    } else if (e.key === "Escape") {
+      resultsBox.classList.add("hidden");
     }
   });
 
@@ -1175,9 +1235,15 @@
     document.getElementById("pName").value = "";
     document.getElementById("pCID").value = "";
     document.getElementById("pAddress").value = "";
-    if (currentBranch !== "seacon") {
-      document.getElementById("receiptNo").value = "";
+
+    const nextNo = getNextReceiptNoForCurrentMonth();
+    const noInput = document.getElementById("receiptNo");
+    noInput.value = nextNo;
+    noInput.classList.remove("border-red-500", "bg-red-50");
+    if (currentBranch === "seacon") {
+      saveSeaconNo(nextNo);
     }
+
     document.getElementById("depositAmount").value = "800";
     document.getElementById("depositDate").value = "";
     selectedPatientObj = null;
@@ -1185,7 +1251,7 @@
     receiptItems = [{ code: "", name: "", price: 0, qty: 1 }];
     renderItemsTable();
     closeConfirmModal();
-    showToast("ล้างข้อมูลเรียบร้อยแล้ว");
+    showToast(`เริ่มใบเสร็จใบใหม่ (เลขที่ ${nextNo})`);
   }
 
   // ==========================================
