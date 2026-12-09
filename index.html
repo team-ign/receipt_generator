@@ -1231,11 +1231,19 @@
   }
 
   function executeResetReceipt() {
+    // ล้างข้อมูลผู้รับบริการและช่องค้นหา
+    document.getElementById("patientSearch").value = "";
+    document.getElementById("searchResults").classList.add("hidden");
+    currentFilteredPatients = [];
+    activeSearchIndex = 0;
+
     document.getElementById("pHN").value = "";
     document.getElementById("pName").value = "";
     document.getElementById("pCID").value = "";
     document.getElementById("pAddress").value = "";
+    document.getElementById("consentPhone").value = "";
 
+    // ตั้งเลขที่ใบเสร็จใหม่ตามเดือนปัจจุบัน + Cookie ล่าสุด
     const nextNo = getNextReceiptNoForCurrentMonth();
     const noInput = document.getElementById("receiptNo");
     noInput.value = nextNo;
@@ -1244,14 +1252,26 @@
       saveSeaconNo(nextNo);
     }
 
+    // รีเซ็ตยอดมัดจำ วันที่ และล้างรายการหัตถการทั้งหมดในตาราง
     document.getElementById("depositAmount").value = "800";
     document.getElementById("depositDate").value = "";
     selectedPatientObj = null;
     initDates();
-    receiptItems = [{ code: "", name: "", price: 0, qty: 1 }];
+
+    // ล้างรายการหัตถการที่กดไว้ทั้งหมดให้เหลือ 1 แถวว่างเริ่มต้น
+    receiptItems.length = 0;
+    receiptItems.push({ code: "", name: "", price: 0, qty: 1 });
     renderItemsTable();
+    recalcTotals();
+
+    // รีเซ็ตตัวกรองปุ่ม Preset ด้านขวา
+    document.getElementById("procFilter").value = "";
+    selectedCategory = "ทั้งหมด";
+    renderCategoryTabs();
+    renderProcButtons();
+
     closeConfirmModal();
-    showToast(`เริ่มใบเสร็จใบใหม่ (เลขที่ ${nextNo})`);
+    showToast(`ล้างข้อมูลและรายการหัตถการเรียบร้อย (เลขที่ ${nextNo})`);
   }
 
   // ==========================================
