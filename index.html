@@ -42,10 +42,10 @@
     <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 flex-wrap">
         <div class="w-9 h-9 rounded-lg bg-[#7f1d1d] text-white flex items-center justify-center font-bold text-sm shadow-sm">
-          RX
+          NN
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-[#2b2b2b] leading-tight">ระบบออกใบเสร็จรับเงิน (A4 2 ฉบับ)</h1>
+          <h1 class="text-base sm:text-lg font-bold text-[#2b2b2b] leading-tight">ระบบออกใบเสร็จรับเงิน</h1>
           <div class="flex items-center gap-2 mt-0.5 flex-wrap">
             <span id="patientStatus" class="text-xs px-2.5 py-0.5 rounded-full bg-[#f0eee9] text-[#6e6b64] border border-[#dcd8d0]">
               กำลังโหลดรายชื่อคนไข้...
@@ -112,20 +112,20 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <!-- Search Bar + Receipt NO. -->
           <div class="sm:col-span-8 relative search-wrap">
-            <label class="block text-xs font-medium text-[#6e6b64] mb-1">ค้นหาคนไข้ (พิมพ์ HN, ชื่อ-นามสกุล, CID หรือเบอร์โทร)</label>
-            <input type="text" id="patientSearch" placeholder="เช่น 6901021 หรือ Junpen..." autocomplete="off"
-              class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] bg-[#fcfbf9] focus:bg-white focus:outline-none focus:border-[#7f1d1d]" />
+            <label class="block text-xs font-bold text-amber-900 mb-1">ค้นหาคนไข้ (พิมพ์ HN, ชื่อ-นามสกุล, CID หรือเบอร์โทร แล้วกด Enter เลือกคนแรก)</label>
+            <input type="text" id="patientSearch" placeholder="เช่น 67xxxxx หรือ Junpen..." autocomplete="off"
+              class="w-full px-3 py-2 text-sm rounded-lg border-2 border-amber-400 bg-amber-100/80 text-[#2b2b2b] placeholder-amber-800/60 focus:bg-amber-50 focus:outline-none focus:border-amber-500 shadow-xs" />
             <div id="searchResults" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-[#dcd8d0] rounded-xl shadow-lg max-h-60 overflow-y-auto z-40"></div>
           </div>
           <div class="sm:col-span-4">
             <label id="receiptNoLabel" class="block text-xs font-medium text-[#6e6b64] mb-1">เลขที่ใบเสร็จ (NO. - เว้นว่างได้)</label>
-            <input type="text" id="receiptNo" oninput="onReceiptNoInput(this.value)" placeholder="เช่น 69120032"
+            <input type="text" id="receiptNo" oninput="onReceiptNoInput(this.value)" placeholder="เช่น YYMMxxxx"
               class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
           </div>
 
           <div class="sm:col-span-3">
             <label class="block text-xs font-medium text-[#6e6b64] mb-1">HN</label>
-            <input type="text" id="pHN" placeholder="เช่น 6901021" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+            <input type="text" id="pHN" placeholder="เช่น 67xxxxx" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
           </div>
           <div class="sm:col-span-5">
             <label class="block text-xs font-medium text-[#6e6b64] mb-1">ชื่อ-นามสกุล</label>
@@ -276,7 +276,7 @@
     <div class="bg-white border border-[#dcd8d0] rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl">
       <div class="flex items-center gap-3 mb-5">
         <div class="w-11 h-11 rounded-xl bg-[#2b2b2b] text-white flex items-center justify-center font-bold text-base shadow-sm">
-          RX
+          NN
         </div>
         <div>
           <h2 class="text-lg font-bold text-[#2b2b2b] leading-tight">เข้าสู่ระบบคลินิก</h2>
@@ -333,10 +333,14 @@
               <div class="text-xs font-bold text-[#2b2b2b]">ใบรับรองแพทย์ 5 โรค</div>
               <div class="text-[11px] text-[#6e6b64]">รับรองสุขภาพ 5 โรคตามมาตรฐาน</div>
             </button>
-            <button type="button" data-formtype="driver" onclick="selectMedFormType('driver')" class="med-form-btn text-left p-2.5 rounded-xl border border-[#dcd8d0] bg-white hover:bg-[#f7f6f2] cursor-pointer transition">
-              <div class="text-xs font-bold text-[#2b2b2b]">🚗 ใบรับรองแพทย์ (ใบขับขี่)</div>
-              <div class="text-[11px] text-[#6e6b64]">แบบแพทยสภา (ส่วนที่ 1 + ส่วนที่ 2)</div>
+            <button type="button" data-formtype="driver" onclick="handleDriverLicenseNotice()" class="med-form-btn text-left p-2.5 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/80 cursor-pointer transition">
+              <div class="text-xs font-bold text-amber-900">🚗 ใบรับรองแพทย์ (ใบขับขี่)</div>
+              <div class="text-[11px] text-amber-800">คลิกดูคำแนะนำการใช้แบบฟอร์ม</div>
             </button>
+          </div>
+          <div id="driverNoticeAlert" class="hidden mt-2.5 p-3 rounded-xl bg-amber-50 border-2 border-amber-400 text-amber-950 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2">
+            <span>⚠️ ให้ใช้ฟอร์มในไฟล์ PDF เนื่องจากเป็นแบบฟอร์มจากแพทยสภา</span>
+            <button type="button" onclick="document.getElementById('driverNoticeAlert').classList.add('hidden')" class="text-amber-800 hover:text-black font-bold px-1.5 cursor-pointer">✕</button>
           </div>
         </div>
 
@@ -374,26 +378,6 @@
           <div class="col-span-2 sm:col-span-4">
             <label class="block text-xs font-medium text-[#6e6b64] mb-1">อายุ (ปี)</label>
             <input type="text" id="medAge" placeholder="เช่น 35" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[#dcd8d0]" />
-          </div>
-
-          <!-- Vital Signs (สำหรับใบขับขี่) -->
-          <div id="driverVitalsWrap" class="hidden col-span-2 sm:col-span-12 grid grid-cols-4 gap-2 bg-[#fcfbf9] p-2.5 rounded-lg border border-[#dcd8d0]">
-            <div>
-              <label class="block text-[11px] text-[#6e6b64]">น้ำหนัก (กก.)</label>
-              <input type="text" id="medWeight" placeholder="54" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-[#6e6b64]">ส่วนสูง (ซม.)</label>
-              <input type="text" id="medHeight" placeholder="155" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-[#6e6b64]">ความดัน (BP)</label>
-              <input type="text" id="medBP" placeholder="120/80" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-[#6e6b64]">ชีพจร (ครั้ง/นาที)</label>
-              <input type="text" id="medHR" placeholder="72" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
-            </div>
           </div>
 
           <!-- Diagnosis & Opinion -->
@@ -561,6 +545,29 @@
   let receiptItems = [{ code: "", name: "", price: 0, qty: 1 }];
   let selectedPatientObj = null;
   let isAppInitialized = false;
+  let currentFilteredPatients = [];
+
+  // Cookie Helpers for Seacon Receipt No.
+  function setCookie(name, value, days = 365) {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+  }
+
+  function getCookie(name) {
+    const match = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function getSavedSeaconNo() {
+    return getCookie("clinic_seacon_last_no") || localStorage.getItem("clinic_seacon_last_no") || "";
+  }
+
+  function saveSeaconNo(val) {
+    const clean = String(val || "").trim();
+    if (!clean) return;
+    setCookie("clinic_seacon_last_no", clean, 365);
+    localStorage.setItem("clinic_seacon_last_no", clean);
+  }
 
   // ==========================================
   // 2. AUTHENTICATION & INITIALIZATION
@@ -685,7 +692,7 @@
       noLabel.innerHTML = `เลขที่ใบเสร็จ (NO.) <span class="text-red-600 font-bold">*บังคับกรอก</span>`;
       noInput.classList.add("border-blue-300", "bg-blue-50/30");
       if (!noInput.value.trim()) {
-        const savedSeaconNo = localStorage.getItem("clinic_seacon_last_no");
+        const savedSeaconNo = getSavedSeaconNo();
         if (savedSeaconNo) noInput.value = savedSeaconNo;
       }
     } else {
@@ -699,7 +706,7 @@
     if (val.trim() !== "") {
       noInput.classList.remove("border-red-500", "bg-red-50");
       if (currentBranch === "seacon") {
-        localStorage.setItem("clinic_seacon_last_no", val.trim());
+        saveSeaconNo(val.trim());
       }
     }
   }
@@ -717,11 +724,11 @@
   async function handleReloadPatients() {
     if (currentBranch === "seacon") {
       const noInput = document.getElementById("receiptNo");
-      const currentVal = noInput.value.trim() || localStorage.getItem("clinic_seacon_last_no") || "";
+      const currentVal = noInput.value.trim() || getSavedSeaconNo();
       if (currentVal) {
         const nextVal = incrementReceiptNoStr(currentVal);
         noInput.value = nextVal;
-        localStorage.setItem("clinic_seacon_last_no", nextVal);
+        saveSeaconNo(nextVal);
         noInput.classList.remove("border-red-500", "bg-red-50");
       }
     }
@@ -846,6 +853,7 @@
   searchInput.addEventListener("input", () => {
     const q = searchInput.value.trim().toLowerCase();
     if (!q) {
+      currentFilteredPatients = [];
       resultsBox.classList.add("hidden");
       return;
     }
@@ -860,6 +868,8 @@
       );
     }).slice(0, 25);
 
+    currentFilteredPatients = matches;
+
     if (matches.length === 0) {
       resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-[#6e6b64]">ไม่พบข้อมูลที่ตรงกับ "${escapeHtml(searchInput.value)}"</div>`;
       resultsBox.classList.remove("hidden");
@@ -869,9 +879,13 @@
     resultsBox.innerHTML = matches.map((p, idx) => {
       const displayName = p.ThName || p.EngName || "-";
       const subName = p.ThName && p.EngName ? ` (${p.EngName})` : "";
+      const isTop = idx === 0;
       return `
-        <div class="search-item px-3 py-2 border-b border-[#f0eee9] hover:bg-[#f7f6f2] cursor-pointer transition" data-idx="${idx}">
-          <div class="text-sm font-semibold text-[#2b2b2b]">HN: ${escapeHtml(p.HN || "-")} — ${escapeHtml(displayName)}${escapeHtml(subName)}</div>
+        <div class="search-item px-3 py-2 border-b border-[#f0eee9] ${isTop ? "bg-amber-50/90" : "hover:bg-[#f7f6f2]"} cursor-pointer transition" data-idx="${idx}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-sm font-semibold text-[#2b2b2b]">HN: ${escapeHtml(p.HN || "-")} — ${escapeHtml(displayName)}${escapeHtml(subName)}</div>
+            ${isTop ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 font-semibold shrink-0">Enter เพื่อเลือก</span>` : ""}
+          </div>
           <div class="text-xs text-[#6e6b64]">CID: ${escapeHtml(p.CID || "-")} | โทร: ${escapeHtml(p.PhoneNumber || "-")}</div>
         </div>
       `;
@@ -883,10 +897,23 @@
         fillPatientData(p);
         resultsBox.classList.add("hidden");
         searchInput.value = "";
+        currentFilteredPatients = [];
       });
     });
 
     resultsBox.classList.remove("hidden");
+  });
+
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (currentFilteredPatients.length > 0) {
+        fillPatientData(currentFilteredPatients[0]);
+        resultsBox.classList.add("hidden");
+        searchInput.value = "";
+        currentFilteredPatients = [];
+      }
+    }
   });
 
   document.addEventListener("click", (e) => {
@@ -1015,7 +1042,7 @@
           <div class="w-full">
             <div class="flex items-baseline justify-between gap-1.5 flex-wrap">
               <span class="font-code text-base sm:text-lg font-extrabold tracking-tight leading-none">${escapeHtml(p.code || "-")}</span>
-              <span class="font-code text-base sm:text-lg font-extrabold tracking-tight leading-none">${p.price.toLocaleString()}฿</span>
+              <span class="font-code text-base sm:text-lg font-extrabold tracking-tight leading-none">${p.price.toLocaleString()}</span>
             </div>
             <div class="text-sm font-semibold leading-snug mt-1.5 line-clamp-2 opacity-95">${escapeHtml(p.name)}</div>
           </div>
@@ -1167,6 +1194,7 @@
   let selectedMedFormType = "opinion";
 
   function openMedicalFormsModal() {
+    document.getElementById("driverNoticeAlert").classList.add("hidden");
     if (selectedPatientObj) {
       if (selectedPatientObj.DOB) document.getElementById("medDOB").value = selectedPatientObj.DOB;
       if (selectedPatientObj.AgeOnCard) document.getElementById("medAge").value = selectedPatientObj.AgeOnCard;
@@ -1184,9 +1212,21 @@
     document.getElementById("medFormsModal").classList.add("hidden");
   }
 
+  function handleDriverLicenseNotice() {
+    const alertBox = document.getElementById("driverNoticeAlert");
+    alertBox.classList.remove("hidden");
+    showToast("ให้ใช้ฟอร์มในไฟล์ PDF เนื่องจากเป็นแบบฟอร์มจากแพทยสภา");
+  }
+
   function selectMedFormType(type) {
+    if (type === "driver") {
+      handleDriverLicenseNotice();
+      return;
+    }
     selectedMedFormType = type;
+    document.getElementById("driverNoticeAlert").classList.add("hidden");
     document.querySelectorAll(".med-form-btn").forEach(btn => {
+      if (btn.dataset.formtype === "driver") return;
       const active = btn.dataset.formtype === type;
       btn.classList.remove("border-2", "border-[#1e3a5f]", "bg-[#eff6ff]", "border", "border-[#dcd8d0]", "bg-white");
       if (active) {
@@ -1196,7 +1236,6 @@
       }
     });
 
-    document.getElementById("driverVitalsWrap").classList.toggle("hidden", type !== "driver");
     document.getElementById("medOpinionFieldsWrap").classList.remove("hidden");
   }
 
@@ -1215,10 +1254,6 @@
     const pAge = document.getElementById("medAge").value.trim();
     const diagnosis = document.getElementById("medDiagnosis").value.trim();
     const comment = document.getElementById("medComment").value.trim();
-    const pWeight = document.getElementById("medWeight").value.trim();
-    const pHeight = document.getElementById("medHeight").value.trim();
-    const pBP = document.getElementById("medBP").value.trim();
-    const pHR = document.getElementById("medHR").value.trim();
 
     const dt = getThaiDateParts();
     const fullThaiDate = `${dt.day} ${dt.month} พ.ศ. ${dt.year}`;
@@ -1357,92 +1392,6 @@
             <strong>หมายเหตุ</strong> (1) ต้องเป็นแพทย์ซึ่งได้ขึ้นทะเบียนรับใบอนุญาตประกอบวิชาชีพเวชกรรม<br/>
             (2) ให้แสดงว่าเป็นผู้มีร่างกายสมบูรณ์เพียงใด หรือหายจากโรคที่เป็นเหตุให้ออกจากราชการ ใบรับรองแพทย์ฉบับนี้ให้ใช้ได้ 1 เดือน นับแต่วันที่ตรวจร่างกาย
           </div>
-        </div>
-      `;
-    } else if (selectedMedFormType === "driver") {
-      docTitle = "ใบรับรองแพทย์ (ใบขับขี่)";
-      bodyHTML = `
-        <h1 class="form-title" style="margin-top:0;">ใบรับรองแพทย์ (สำหรับใบอนุญาตขับรถ)</h1>
-        <div style="text-align:right; font-size:9.5pt; margin-bottom:6px;">
-          เล่มที่ .......................... เลขที่ ..........................
-        </div>
-
-        <div class="section-box">
-          <div style="font-weight:700; text-decoration:underline; margin-bottom:4px;">ส่วนที่ 1 ของผู้ขอรับใบรับรองสุขภาพ</div>
-          <p>
-            ข้าพเจ้า นาย/นาง/นางสาว <span class="fill" style="min-width:250px;">${escapeHtml(pName)}</span>
-            หมายเลขบัตรประจำตัวประชาชน <span class="fill" style="min-width:150px;">${escapeHtml(pCID)}</span>
-          </p>
-          <p>
-            สถานที่อยู่ (ที่สามารถติดต่อได้) <span class="fill" style="min-width:440px;">${escapeHtml(pAddress)}</span>
-          </p>
-          <p>ข้าพเจ้าขอใบรับรองสุขภาพ โดยมีประวัติสุขภาพดังนี้</p>
-          <table class="hist-table">
-            <tr><td style="width:45%;">1. โรคประจำตัว</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
-            <tr><td>2. อุบัติเหตุ และ ผ่าตัด</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
-            <tr><td>3. เคยเข้ารับการรักษาในโรงพยาบาล</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
-            <tr><td>4. โรคลมชัก *</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
-            <tr><td>5. ประวัติอื่นที่สำคัญ</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
-          </table>
-          <div style="font-size:8.5pt; margin-top:2px;">* ในกรณีมีโรคลมชัก ให้แนบประวัติการรักษาจากแพทย์ผู้รักษาว่าท่านปลอดจากอาการชักมากกว่า 1 ปี เพื่ออนุญาตให้ขับรถได้</div>
-          <div style="display:flex; justify-content:flex-end; margin-top:10px; text-align:center;">
-            <div>
-              ลงชื่อ .................................................... ผู้ขอรับใบรับรอง<br/>
-              วันที่ ${escapeHtml(dt.day)} เดือน ${escapeHtml(dt.month)} พ.ศ. ${escapeHtml(dt.year)}
-            </div>
-          </div>
-        </div>
-
-        <div class="section-box" style="margin-top:8px;">
-          <div style="font-weight:700; text-decoration:underline; margin-bottom:4px;">ส่วนที่ 2 ของแพทย์</div>
-          <div style="text-align:right;">
-            สถานที่ตรวจ <span class="fill" style="min-width:210px; text-align:left;">${escapeHtml(branch.nameTh)}</span>
-            &nbsp;วันที่ ${escapeHtml(dt.day)} เดือน ${escapeHtml(dt.month)} พ.ศ. ${escapeHtml(dt.year)}
-          </div>
-          <p>
-            (1) ข้าพเจ้า นายแพทย์/แพทย์หญิง <span class="fill" style="min-width:220px;">${escapeHtml(doctor.name)}</span>
-            ใบอนุญาตประกอบวิชาชีพเวชกรรมเลขที่ <span class="fill" style="min-width:85px;">ว.${escapeHtml(doctor.license)}</span>
-          </p>
-          <p>
-            สถานพยาบาลชื่อ <span class="fill" style="min-width:200px;">${escapeHtml(branch.nameTh)}</span>
-            ที่อยู่ <span class="fill" style="min-width:290px;">${escapeHtml(branch.shortAddress)}</span>
-          </p>
-          <p>
-            ได้ตรวจร่างกาย นาย/นาง/นางสาว <span class="fill" style="min-width:240px;">${escapeHtml(pName)}</span>
-            แล้วเมื่อวันที่ ${escapeHtml(dt.day)} เดือน ${escapeHtml(dt.month)} พ.ศ. ${escapeHtml(dt.year)} มีรายละเอียดดังนี้
-          </p>
-          <p>
-            น้ำหนักตัว <span class="fill" style="min-width:45px; text-align:center;">${escapeHtml(pWeight)}</span> กก.
-            &nbsp;ความสูง <span class="fill" style="min-width:45px; text-align:center;">${escapeHtml(pHeight)}</span> เซนติเมตร
-            &nbsp;ความดันโลหิต <span class="fill" style="min-width:65px; text-align:center;">${escapeHtml(pBP)}</span> มม.ปรอท
-            &nbsp;ชีพจร <span class="fill" style="min-width:45px; text-align:center;">${escapeHtml(pHR)}</span> ครั้ง/นาที
-          </p>
-          <p>
-            สภาพร่างกายทั่วไป &nbsp;☐ อยู่ในเกณฑ์ปกติ &nbsp;&nbsp;☐ ผิดปกติ (ระบุ) ....................................................................
-          </p>
-          <p>
-            ขอรับรองว่า บุคคลดังกล่าว ไม่เป็นผู้มีร่างกายทุพพลภาพจนไม่สามารถปฏิบัติหน้าที่ได้ ไม่ปรากฏอาการของโรคจิต หรือจิตฟั่นเฟือน หรือปัญญาอ่อน ไม่ปรากฏอาการของการติดยาเสพติดให้โทษ และอาการของโรคพิษสุราเรื้อรัง และไม่ปรากฏอาการและอาการแสดงของโรคต่อไปนี้
-          </p>
-          <div style="padding-left:20px;">
-            <div>1. โรคเรื้อนในระยะติดต่อ หรือในระยะที่ปรากฏอาการเป็นที่รังเกียจแก่สังคม</div>
-            <div>2. วัณโรคในระยะอันตราย</div>
-            <div>3. โรคเท้าช้างในระยะที่ปรากฏอาการเป็นที่รังเกียจแก่สังคม</div>
-            <div>4. อื่น ๆ (ถ้ามี) ..........................................................................................................</div>
-          </div>
-          <p>
-            (2) สรุปความเห็นและข้อแนะนำของแพทย์ <span class="fill" style="min-width:360px;">${escapeHtml(comment)}</span>
-          </p>
-
-          <div style="display:flex; justify-content:flex-end; margin-top:16px; text-align:center;">
-            <div>
-              ลงชื่อ .................................................... แพทย์ผู้ตรวจร่างกาย<br/>
-              ( ${escapeHtml(doctor.name)} • ว.${escapeHtml(doctor.license)} )
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:6px; font-size:8pt; color:#333; line-height:1.35;">
-          <strong>หมายเหตุ</strong> (1) ต้องเป็นแพทย์ซึ่งได้ขึ้นทะเบียนรับใบอนุญาตประกอบวิชาชีพเวชกรรม (2) ให้แสดงว่าเป็นผู้มีร่างกายสมบูรณ์เพียงใด ใบรับรองแพทย์ฉบับนี้ให้ใช้ได้ 1 เดือนนับแต่วันที่ตรวจร่างกาย (3) คำรับรองนี้เป็นการตรวจวินิจฉัยเบื้องต้น และใบรับรองแพทย์นี้ ใช้สำหรับใบอนุญาตขับรถและปฏิบัติหน้าที่เป็นผู้ประจำรถ • แบบฟอร์มนี้ได้รับการรับรองจากมติคณะกรรมการแพทยสภาในการประชุมครั้งที่ 2/2564 วันที่ 4 กุมภาพันธ์ 2564
         </div>
       `;
     }
@@ -2541,7 +2490,7 @@
       return;
     }
     if (currentBranch === "seacon" && receiptNo) {
-      localStorage.setItem("clinic_seacon_last_no", receiptNo);
+      saveSeaconNo(receiptNo);
     }
 
     const validItems = receiptItems.filter(i => i.code || i.name || i.price !== 0);
