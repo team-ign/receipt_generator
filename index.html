@@ -116,14 +116,14 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <!-- Search Bar + Receipt NO. -->
-          <div class="sm:col-span-8 relative search-wrap">
+          <div id="patientSearchWrap" class="sm:col-span-12 relative search-wrap">
             <label class="block text-xs font-bold text-amber-900 mb-1">ค้นหาคนไข้ (พิมพ์ HN, ชื่อ, CID, เบอร์โทร ใช้ลูกศร ↑↓ เลื่อนและกด Enter)</label>
             <input type="text" id="patientSearch" placeholder="เช่น 67xxxxx หรือ Junpen..." autocomplete="off"
               class="w-full px-3 py-2 text-sm rounded-lg border-2 border-amber-400 bg-amber-100/80 text-[#2b2b2b] placeholder-amber-800/60 focus:bg-amber-50 focus:outline-none focus:border-amber-500 shadow-xs" />
             <div id="searchResults" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-[#dcd8d0] rounded-xl shadow-lg max-h-60 overflow-y-auto z-40"></div>
           </div>
-          <div class="sm:col-span-4">
-            <label id="receiptNoLabel" class="block text-xs font-medium text-[#6e6b64] mb-1">เลขที่ใบเสร็จ (NO. - เว้นว่างได้)</label>
+          <div id="receiptNoWrap" class="hidden sm:col-span-4">
+            <label id="receiptNoLabel" class="block text-xs font-medium text-[#6e6b64] mb-1">เลขที่ใบเสร็จ (NO.) <span class="text-red-600 font-bold">*บังคับกรอก</span></label>
             <input type="text" id="receiptNo" oninput="onReceiptNoInput(this.value)" placeholder="เช่น YYMMxxxx"
               class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
           </div>
@@ -708,43 +708,51 @@
       }
     });
 
+    const searchWrap = document.getElementById("patientSearchWrap");
+    const noWrap = document.getElementById("receiptNoWrap");
     const noLabel = document.getElementById("receiptNoLabel");
     const noInput = document.getElementById("receiptNo");
     if (branchKey === "seacon") {
+      searchWrap.classList.remove("sm:col-span-12");
+      searchWrap.classList.add("sm:col-span-8");
+      noWrap.classList.remove("hidden");
       noLabel.innerHTML = `เลขที่ใบเสร็จ (NO.) <span class="text-red-600 font-bold">*บังคับกรอก</span>`;
       noInput.classList.add("border-blue-300", "bg-blue-50/30");
       if (!noInput.value.trim()) {
-        const savedSeaconNo = getSavedSeaconNo();
+        const savedSeaconNo = getSavedSeaconNo() || getNextReceiptNoForCurrentMonth();
         if (savedSeaconNo) noInput.value = savedSeaconNo;
       }
     } else {
-      noLabel.textContent = "เลขที่ใบเสร็จ (NO. - เว้นว่างได้)";
+      searchWrap.classList.remove("sm:col-span-8");
+      searchWrap.classList.add("sm:col-span-12");
+      noWrap.classList.add("hidden");
+      noInput.value = "";
       noInput.classList.remove("border-blue-300", "bg-blue-50/30", "border-red-500", "bg-red-50");
     }
   }
 
   function onReceiptNoInput(val) {
+    const clean = val.trim();
     const noInput = document.getElementById("receiptNo");
-    if (val.trim() !== "") {
+    if (clean) {
       noInput.classList.remove("border-red-500", "bg-red-50");
       if (currentBranch === "seacon") {
-        saveSeaconNo(val.trim());
+        saveSeaconNo(clean);
       }
     }
   }
 
   function incrementReceiptNoStr(str) {
-    const trimmed = str.trim();
-    const match = trimmed.match(/^(.*?)(\d+)$/);
-    if (!match) return trimmed;
+    const match = String(str).match(/^(.*?)(\d+)$/);
+    if (!match) return str;
     const prefix = match[1];
-    const numStr = match[2];
-    const nextNum = String(parseInt(numStr, 10) + 1).padStart(numStr.length, "0");
-    return `${prefix}${nextNum}`;
+    const numPart = match[2];
+    const nextNum = String(Number(numPart) + 1).padStart(numPart.length, "0");
+    return prefix + nextNum;
   }
 
-  async function handleReloadPatients() {
-    await loadPatientsCSV(true);
+  function handleReloadPatients() {
+    loadPatientsCSV(true);
   }
 
   // ==========================================
@@ -1243,13 +1251,17 @@
     document.getElementById("pAddress").value = "";
     document.getElementById("consentPhone").value = "";
 
-    // ตั้งเลขที่ใบเสร็จใหม่ตามเดือนปัจจุบัน + Cookie ล่าสุด
-    const nextNo = getNextReceiptNoForCurrentMonth();
+    // ตั้งเลขที่ใบเสร็จใหม่ตามเดือนปัจจุบัน + Cookie ล่าสุด (เฉพาะสาขาซีคอนฯ)
     const noInput = document.getElementById("receiptNo");
-    noInput.value = nextNo;
     noInput.classList.remove("border-red-500", "bg-red-50");
+    let toastSuffix = "";
     if (currentBranch === "seacon") {
+      const nextNo = getNextReceiptNoForCurrentMonth();
+      noInput.value = nextNo;
       saveSeaconNo(nextNo);
+      toastSuffix = ` (เลขที่ ${nextNo})`;
+    } else {
+      noInput.value = "";
     }
 
     // รีเซ็ตยอดมัดจำ วันที่ และล้างรายการหัตถการทั้งหมดในตาราง
@@ -1271,7 +1283,7 @@
     renderProcButtons();
 
     closeConfirmModal();
-    showToast(`ล้างข้อมูลและรายการหัตถการเรียบร้อย (เลขที่ ${nextNo})`);
+    showToast(`ล้างข้อมูลและรายการหัตถการเรียบร้อย${toastSuffix}`);
   }
 
   // ==========================================
@@ -2657,7 +2669,7 @@
     const address = document.getElementById("pAddress").value.trim();
     const dateTime = document.getElementById("receiptDateTime").value.trim();
     const receiptNoInput = document.getElementById("receiptNo");
-    const receiptNo = receiptNoInput.value.trim();
+    const receiptNo = currentBranch === "seacon" ? receiptNoInput.value.trim() : "";
     const courseStart = document.getElementById("courseStart").value.trim();
     const courseExpire = document.getElementById("courseExpire").value.trim();
 
