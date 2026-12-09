@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบออกใบเสร็จรับเงิน | DR.NANA CLINIC × GUNNA CLINIC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+    }
+    .font-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    body {
+      background-color: #f7f6f2;
+      color: #2b2b2b;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f0eee9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c8c3b8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a296;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-[#dcd8d0] px-4 py-3 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="w-9 h-9 rounded-lg bg-[#7f1d1d] text-white flex items-center justify-center font-bold text-sm shadow-sm">
+          RX
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-[#2b2b2b] leading-tight">ระบบออกใบเสร็จรับเงิน (A4 2 ฉบับ)</h1>
+          <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+            <span id="patientStatus" class="text-xs px-2.5 py-0.5 rounded-full bg-[#f0eee9] text-[#6e6b64] border border-[#dcd8d0]">
+              กำลังโหลดรายชื่อคนไข้...
+            </span>
+            <span id="procStatus" class="text-xs px-2.5 py-0.5 rounded-full bg-[#f0eee9] text-[#6e6b64] border border-[#dcd8d0]">
+              กำลังโหลดรายการหัตถการ...
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="confirmResetModal()" class="px-3.5 py-2 rounded-lg border border-[#dcd8d0] bg-white hover:bg-[#f0eee9] text-sm font-medium text-[#2b2b2b] transition cursor-pointer">
+          ล้างฟอร์มใหม่
+        </button>
+        <button type="button" onclick="openConsentLandscapeModal()" class="px-4 py-2 rounded-lg border-2 border-[#065f46] bg-[#ecfdf5] hover:bg-[#d1fae5] text-[#065f46] text-sm font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+          ใบยินยอมทำหัตถการ (แนวนอน)
+        </button>
+        <button type="button" onclick="openMedicalFormsModal()" class="px-4 py-2 rounded-lg border-2 border-[#1e3a5f] bg-[#eff6ff] hover:bg-[#dbeafe] text-[#1e3a5f] text-sm font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          ใบรับรองแพทย์
+        </button>
+        <button type="button" onclick="openPrintTab()" class="px-4 py-2 rounded-lg bg-[#7f1d1d] hover:bg-[#631515] text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          เปิดหน้าพิมพ์ใบเสร็จ (A4 แนวนอน ซ้าย-ขวา)
+        </button>
+        <button type="button" onclick="logoutSystem()" title="ออกจากระบบ" class="px-3 py-2 rounded-lg border border-[#dcd8d0] bg-[#f7f6f2] hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-xs font-medium text-[#6e6b64] transition cursor-pointer">
+          ล็อกเอาต์
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-[1480px] w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+    
+    <!-- LEFT PANEL: RECEIPT EDITOR (7 cols on lg) -->
+    <div class="lg:col-span-7 space-y-4">
+      
+      <!-- 1. เลือกสาขา -->
+      <section class="bg-white border border-[#dcd8d0] rounded-xl p-4 shadow-sm">
+        <h2 class="text-sm font-bold text-[#2b2b2b] mb-3 pb-2 border-b border-[#f0eee9]">1. เลือกสาขา (หัวบิล)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" data-branch="thip" onclick="selectBranch('thip')" class="branch-btn text-left p-3 rounded-xl border-2 border-[#7f1d1d] bg-[#fef2f2] transition cursor-pointer">
+            <div class="font-bold text-sm text-[#7f1d1d]">DR.NANA CLINIC (สาขาทิพวัล)</div>
+            <div class="text-xs text-[#6e6b64] mt-0.5">คลินิกเวชกรรมหมอนานะ • ซอยทิพวัล 43</div>
+          </button>
+          <button type="button" data-branch="seacon" onclick="selectBranch('seacon')" class="branch-btn text-left p-3 rounded-xl border border-[#dcd8d0] bg-white hover:bg-[#f7f6f2] transition cursor-pointer">
+            <div class="font-bold text-sm text-[#1e3a5f]">GUNNA CLINIC (สาขาซีคอนฯ)</div>
+            <div class="text-xs text-[#6e6b64] mt-0.5">คลินิกเวชกรรมกันนะ • ซีคอนสแควร์ ศรีนครินทร์ ชั้น 3</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. ข้อมูลผู้รับบริการ -->
+      <section class="bg-white border border-[#dcd8d0] rounded-xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#f0eee9]">
+          <h2 class="text-sm font-bold text-[#2b2b2b]">2. ข้อมูลผู้รับบริการ (ดึงจาก Sheets หรือพิมพ์แก้ไขได้อิสระ)</h2>
+          <button type="button" onclick="handleReloadPatients()" class="text-xs px-2.5 py-1 rounded-lg border border-[#dcd8d0] hover:bg-[#f0eee9] text-[#2b2b2b] transition cursor-pointer">
+            ↻ รีโหลดรายชื่อ
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <!-- Search Bar + Receipt NO. -->
+          <div class="sm:col-span-8 relative search-wrap">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">ค้นหาคนไข้ (พิมพ์ HN, ชื่อ-นามสกุล, CID หรือเบอร์โทร)</label>
+            <input type="text" id="patientSearch" placeholder="เช่น 6901021 หรือ Junpen..." autocomplete="off"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] bg-[#fcfbf9] focus:bg-white focus:outline-none focus:border-[#7f1d1d]" />
+            <div id="searchResults" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-[#dcd8d0] rounded-xl shadow-lg max-h-60 overflow-y-auto z-40"></div>
+          </div>
+          <div class="sm:col-span-4">
+            <label id="receiptNoLabel" class="block text-xs font-medium text-[#6e6b64] mb-1">เลขที่ใบเสร็จ (NO. - เว้นว่างได้)</label>
+            <input type="text" id="receiptNo" oninput="onReceiptNoInput(this.value)" placeholder="เช่น 69120032"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+
+          <div class="sm:col-span-3">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">HN</label>
+            <input type="text" id="pHN" placeholder="เช่น 6901021" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">ชื่อ-นามสกุล</label>
+            <input type="text" id="pName" placeholder="ชื่อ-นามสกุลผู้รับบริการ" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">เลขบัตรประชาชน (CID)</label>
+            <input type="text" id="pCID" placeholder="13 หลัก" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+
+          <div class="sm:col-span-6">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">ที่อยู่</label>
+            <input type="text" id="pAddress" placeholder="ที่อยู่ตามบัตรประชาชน / ติดต่อ" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+          <div class="sm:col-span-6">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">วันที่-เวลาออกใบเสร็จ</label>
+            <input type="text" id="receiptDateTime" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+
+          <div class="sm:col-span-6">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">วันเริ่มคอร์ส (ข้อ 4)</label>
+            <input type="text" id="courseStart" onchange="autoUpdateExpire()" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+          <div class="sm:col-span-6">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">วันหมดอายุคอร์ส (+1 ปี)</label>
+            <input type="text" id="courseExpire" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. รายการหัตถการและยอดชำระ -->
+      <section class="bg-white border border-[#dcd8d0] rounded-xl p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-[#f0eee9]">
+          <div>
+            <h2 class="text-sm font-bold text-[#2b2b2b]">3. รายการหัตถการ / ยา / คอร์ส</h2>
+            <p class="text-xs text-[#6e6b64]">คลิกแก้รหัส ชื่อรายการ ราคาต่อหน่วย หรือจำนวนในตารางได้ทันทีทุกช่อง</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="addDiscountRow()" class="text-xs px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-medium transition cursor-pointer">
+              + เพิ่มแถวส่วนลด
+            </button>
+            <button type="button" onclick="addEmptyRow()" class="text-xs px-3 py-1.5 rounded-lg border border-[#dcd8d0] bg-[#f7f6f2] hover:bg-[#f0eee9] text-[#2b2b2b] font-medium transition cursor-pointer">
+              + เพิ่มแถวว่าง
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-[#f0eee9] text-[#2b2b2b] text-xs">
+                <th class="py-2 px-2 text-left rounded-tl-lg w-[16%]">รหัส</th>
+                <th class="py-2 px-2 text-left w-[40%]">รายการ (แก้ไขข้อความได้)</th>
+                <th class="py-2 px-2 text-right w-[17%]">ราคาต่อหน่วย</th>
+                <th class="py-2 px-2 text-right w-[11%]">จำนวน</th>
+                <th class="py-2 px-2 text-right w-[16%]">ราคารวม</th>
+                <th class="py-2 px-1 text-center rounded-tr-lg w-8"></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody" class="divide-y divide-[#f0eee9]"></tbody>
+          </table>
+        </div>
+
+        <!-- Summary & Deposit -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mt-4 pt-3 border-t border-[#f0eee9] items-end">
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">ยอดมัดจำ (บาท)</label>
+            <input type="number" id="depositAmount" value="800" min="0" oninput="recalcTotals()"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">วันที่โอนมัดจำ (ถ้ามี)</label>
+            <input type="text" id="depositDate" placeholder="เช่น 09/12/2569"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+          </div>
+          <div class="sm:col-span-4">
+            <div class="bg-[#f7f6f2] border border-[#dcd8d0] rounded-xl p-3 space-y-1">
+              <div class="flex justify-between text-xs text-[#6e6b64]">
+                <span>รวมสุทธิ:</span>
+                <strong id="sumTotal" class="text-[#2b2b2b] text-sm">0</strong>
+              </div>
+              <div class="flex justify-between text-xs text-[#6e6b64]">
+                <span>มัดจำ:</span>
+                <span id="sumDeposit" class="text-[#2b2b2b]">800</span>
+              </div>
+              <div class="flex justify-between text-sm font-bold text-[#7f1d1d] pt-1.5 border-t border-[#dcd8d0]">
+                <span>หลังหักมัดจำ:</span>
+                <span id="sumNet">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT PANEL: PROCEDURE PRESETS FROM GOOGLE SHEETS (5 cols on lg) -->
+    <div class="lg:col-span-5">
+      <section class="bg-white border border-[#dcd8d0] rounded-xl p-4 shadow-sm lg:sticky lg:top-20">
+        <div class="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-[#f0eee9]">
+          <div>
+            <h2 class="text-sm font-bold text-[#2b2b2b]">ปุ่ม Preset หัตถการและราคา</h2>
+            <p class="text-xs text-[#6e6b64]">กดเพื่อเพิ่มลงบิล แล้วแก้ราคา/ข้อความในตารางซ้ายได้เลย</p>
+          </div>
+          <button type="button" onclick="loadProceduresCSV(true)" class="text-xs px-2.5 py-1 rounded-lg border border-[#dcd8d0] hover:bg-[#f0eee9] text-[#2b2b2b] transition cursor-pointer shrink-0">
+            ↻ รีโหลดปุ่ม
+          </button>
+        </div>
+
+        <!-- Quick Filter & Add Mode Toggle -->
+        <div class="flex flex-col sm:flex-row gap-2 mb-2.5">
+          <input type="text" id="procFilter" placeholder="ค้นหาชื่อหรือรหัสหัตถการ..." oninput="renderProcButtons()"
+            class="flex-1 px-3 py-1.5 text-sm rounded-lg border border-[#dcd8d0] bg-[#fcfbf9] focus:bg-white focus:outline-none focus:border-[#7f1d1d]" />
+          <label class="inline-flex items-center gap-1.5 text-xs text-[#6e6b64] bg-[#f7f6f2] px-2.5 py-1.5 rounded-lg border border-[#dcd8d0] cursor-pointer select-none shrink-0" title="หากติ๊กเลือก การกดปุ่มเดิมซ้ำจะสร้างเป็นแถวใหม่แยกกัน เผื่อตั้งราคาคนละเรท">
+            <input type="checkbox" id="separateLineMode" class="rounded text-[#7f1d1d]" />
+            <span>แยกแถวใหม่ทุกครั้งที่กด</span>
+          </label>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="catTabs" class="flex flex-wrap gap-1.5 mb-3"></div>
+
+        <!-- Buttons Grid -->
+        <div id="procGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[500px] overflow-y-auto pr-1">
+          <div class="col-span-full text-center py-8 text-xs text-[#6e6b64]">กำลังเชื่อมต่อข้อมูลจาก Google Sheets...</div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl border border-[#dcd8d0] max-w-sm w-full p-5 shadow-xl">
+      <h3 class="font-bold text-base text-[#2b2b2b]">ยืนยันการล้างข้อมูล</h3>
+      <p class="text-sm text-[#6e6b64] mt-1">ต้องการล้างข้อมูลคนไข้และรายการทั้งหมดเพื่อเริ่มใบเสร็จใหม่ใช่หรือไม่?</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button type="button" onclick="closeConfirmModal()" class="px-3.5 py-1.5 rounded-lg border border-[#dcd8d0] text-sm hover:bg-[#f0eee9] cursor-pointer">ยกเลิก</button>
+        <button type="button" onclick="executeResetReceipt()" class="px-3.5 py-1.5 rounded-lg bg-[#7f1d1d] text-white text-sm font-semibold hover:bg-[#631515] cursor-pointer">ล้างข้อมูล</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 bg-[#2b2b2b] text-white text-xs px-4 py-2.5 rounded-lg shadow-lg z-50 transition-opacity"></div>
+
+  <!-- Login Overlay Gate -->
+  <div id="loginGate" class="fixed inset-0 bg-[#f7f6f2] z-[60] flex items-center justify-center p-4">
+    <div class="bg-white border border-[#dcd8d0] rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-11 h-11 rounded-xl bg-[#2b2b2b] text-white flex items-center justify-center font-bold text-base shadow-sm">
+          RX
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-[#2b2b2b] leading-tight">เข้าสู่ระบบคลินิก</h2>
+          <p class="text-xs text-[#6e6b64]">DR.NANA CLINIC × GUNNA CLINIC</p>
+        </div>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#2b2b2b] mb-1">ID ผู้ใช้งาน</label>
+          <input type="text" id="loginIdInput" required autocomplete="username" placeholder="กรอก ID"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#dcd8d0] bg-[#fcfbf9] focus:bg-white focus:outline-none focus:border-[#2b2b2b]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#2b2b2b] mb-1">Password</label>
+          <input type="password" id="loginPassInput" required autocomplete="current-password" placeholder="กรอก Password"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#dcd8d0] bg-[#fcfbf9] focus:bg-white focus:outline-none focus:border-[#2b2b2b]" />
+        </div>
+
+        <div id="loginErrorMsg" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></div>
+
+        <button type="submit" id="loginSubmitBtn"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#2b2b2b] hover:bg-[#1a1a1a] text-white text-sm font-semibold shadow-sm transition cursor-pointer flex items-center justify-center gap-2">
+          <span>เข้าสู่ระบบ</span>
+        </button>
+      </form>
+      <div class="mt-4 pt-3 border-t border-[#f0eee9] text-center text-[11px] text-[#6e6b64]">
+        ระบบสงวนสิทธิ์เฉพาะเจ้าหน้าที่คลินิกเพื่อความปลอดภัยของข้อมูลผู้รับบริการ
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical Certificates Modal (Portrait) -->
+  <div id="medFormsModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-[#dcd8d0] max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[#f0eee9]">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-[#2b2b2b]">สร้างใบรับรองแพทย์</h3>
+          <p class="text-xs text-[#6e6b64]">ดึงข้อมูลคนไข้และสาขาจากหน้าหลักให้อัตโนมัติ พร้อมเลือกแพทย์ผู้ตรวจ</p>
+        </div>
+        <button type="button" onclick="closeMedicalFormsModal()" class="w-8 h-8 rounded-lg hover:bg-[#f0eee9] text-[#6e6b64] font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 mt-4">
+        <!-- 1. เลือกประเภทเอกสาร -->
+        <div>
+          <label class="block text-xs font-bold text-[#2b2b2b] mb-1.5">1. เลือกแบบฟอร์มใบรับรองแพทย์ (A4 แนวตั้ง)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-formtype="opinion" onclick="selectMedFormType('opinion')" class="med-form-btn text-left p-2.5 rounded-xl border-2 border-[#1e3a5f] bg-[#eff6ff] cursor-pointer transition">
+              <div class="text-xs font-bold text-[#1e3a5f]">ใบความเห็นแพทย์</div>
+              <div class="text-[11px] text-[#6e6b64]">หนังสือรับรองความเห็นแพทย์ผู้ตรวจ</div>
+            </button>
+            <button type="button" data-formtype="cert" onclick="selectMedFormType('cert')" class="med-form-btn text-left p-2.5 rounded-xl border border-[#dcd8d0] bg-white hover:bg-[#f7f6f2] cursor-pointer transition">
+              <div class="text-xs font-bold text-[#2b2b2b]">ใบรับรองแพทย์ 5 โรค</div>
+              <div class="text-[11px] text-[#6e6b64]">รับรองสุขภาพ 5 โรคตามมาตรฐาน</div>
+            </button>
+            <button type="button" data-formtype="driver" onclick="selectMedFormType('driver')" class="med-form-btn text-left p-2.5 rounded-xl border border-[#dcd8d0] bg-white hover:bg-[#f7f6f2] cursor-pointer transition">
+              <div class="text-xs font-bold text-[#2b2b2b]">🚗 ใบรับรองแพทย์ (ใบขับขี่)</div>
+              <div class="text-[11px] text-[#6e6b64]">แบบแพทยสภา (ส่วนที่ 1 + ส่วนที่ 2)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. เลือกแพทย์ผู้ตรวจ -->
+        <div class="bg-[#f7f6f2] p-3 rounded-xl border border-[#dcd8d0]">
+          <label class="block text-xs font-bold text-[#2b2b2b] mb-1.5">2. แพทย์ผู้ตรวจ (เติมชื่อแพทย์และเลข ว. อัตโนมัติ)</label>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-7">
+              <select id="medDoctorSelect" onchange="onDoctorSelectChange()" class="w-full px-3 py-2 text-sm rounded-lg border border-[#dcd8d0] bg-white focus:outline-none focus:border-[#1e3a5f]">
+                <option value="71328">ว.71328 — นพ.ครองราชย์ ชูวา</option>
+                <option value="72082">ว.72082 — พญ.อินทุอร เลาหวิโรจน์</option>
+                <option value="80627">ว.80627 — นพ.ปวริศ พยุงพรพิสิฐ</option>
+              </select>
+            </div>
+            <div class="sm:col-span-5 flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-[#dcd8d0] text-xs">
+              <span class="text-[#6e6b64]">ใบอนุญาตเลขที่:</span>
+              <strong id="medDoctorLicensePreview" class="text-[#1e3a5f] text-sm">ว.71328</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ข้อมูลเพิ่มเติมสำหรับแบบฟอร์ม -->
+        <div class="grid grid-cols-2 sm:grid-cols-12 gap-2.5">
+          <div class="col-span-1 sm:col-span-3">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">เพศ</label>
+            <select id="medSex" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[#dcd8d0] bg-white">
+              <option value="หญิง">หญิง</option>
+              <option value="ชาย">ชาย</option>
+            </select>
+          </div>
+          <div class="col-span-1 sm:col-span-5">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">วันเดือนปีเกิด</label>
+            <input type="text" id="medDOB" placeholder="เช่น 14/10/2520" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[#dcd8d0]" />
+          </div>
+          <div class="col-span-2 sm:col-span-4">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">อายุ (ปี)</label>
+            <input type="text" id="medAge" placeholder="เช่น 35" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[#dcd8d0]" />
+          </div>
+
+          <!-- Vital Signs (สำหรับใบขับขี่) -->
+          <div id="driverVitalsWrap" class="hidden col-span-2 sm:col-span-12 grid grid-cols-4 gap-2 bg-[#fcfbf9] p-2.5 rounded-lg border border-[#dcd8d0]">
+            <div>
+              <label class="block text-[11px] text-[#6e6b64]">น้ำหนัก (กก.)</label>
+              <input type="text" id="medWeight" placeholder="54" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#6e6b64]">ส่วนสูง (ซม.)</label>
+              <input type="text" id="medHeight" placeholder="155" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#6e6b64]">ความดัน (BP)</label>
+              <input type="text" id="medBP" placeholder="120/80" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#6e6b64]">ชีพจร (ครั้ง/นาที)</label>
+              <input type="text" id="medHR" placeholder="72" class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0]" />
+            </div>
+          </div>
+
+          <!-- Diagnosis & Opinion -->
+          <div id="medOpinionFieldsWrap" class="col-span-2 sm:col-span-12 space-y-2">
+            <div>
+              <label class="block text-xs font-medium text-[#6e6b64] mb-1">วินิจฉัยโรค (Diagnosis - เฉพาะใบความเห็นแพทย์)</label>
+              <input type="text" id="medDiagnosis" placeholder="ระบุการวินิจฉัยโรค (เว้นว่างเพื่อเขียนด้วยลายมือได้)" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[#dcd8d0]" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#6e6b64] mb-1">สรุปความเห็นและข้อแนะนำของแพทย์</label>
+              <input type="text" id="medComment" placeholder="ระบุความเห็นแพทย์ (เว้นว่างเพื่อเขียนด้วยลายมือได้)" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-[#dcd8d0]" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 mt-5 pt-3 border-t border-[#f0eee9]">
+        <button type="button" onclick="closeMedicalFormsModal()" class="px-4 py-2 rounded-lg border border-[#dcd8d0] text-sm hover:bg-[#f0eee9] cursor-pointer">ปิด</button>
+        <button type="button" onclick="printSelectedMedicalForm()" class="px-5 py-2 rounded-lg bg-[#1e3a5f] hover:bg-[#152a45] text-white text-sm font-semibold shadow-sm flex items-center gap-2 cursor-pointer">
+          🖨️ เปิดหน้าพิมพ์เอกสาร (A4 แนวตั้ง)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Procedure Consent Forms Modal (A4 Landscape 2 Copies - Pages 2-14) -->
+  <div id="consentLandscapeModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-[#dcd8d0] max-w-3xl w-full p-5 sm:p-6 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[#f0eee9]">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-[#2b2b2b]">หนังสือแสดงความยินยอมรับการทำหัตถการ (A4 แนวนอน ซ้าย-ขวา)</h3>
+          <p class="text-xs text-[#6e6b64]">ดึงชื่อ-สกุล, เลขบัตรประชาชน, เบอร์โทร และวันที่ให้อัตโนมัติ พร้อมพิมพ์ 2 ฉบับคู่กัน</p>
+        </div>
+        <button type="button" onclick="closeConsentLandscapeModal()" class="w-8 h-8 rounded-lg hover:bg-[#f0eee9] text-[#6e6b64] font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 mt-4">
+        <!-- 1. เลือกประเภทใบยินยอม -->
+        <div>
+          <label class="block text-xs font-bold text-[#2b2b2b] mb-2">1. เลือกหัตถการที่ต้องการออกหนังสือยินยอม (13 แบบฟอร์ม)</label>
+          <div id="consentTypeGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- 2. ข้อมูลติดต่อเพิ่มเติมสำหรับใบยินยอม -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-[#f7f6f2] p-3 rounded-xl border border-[#dcd8d0]">
+          <div class="sm:col-span-5">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">เบอร์โทรศัพท์ติดต่อผู้รับบริการ</label>
+            <input type="text" id="consentPhone" placeholder="เช่น 081-905-2195" class="w-full px-3 py-1.5 text-sm rounded-lg border border-[#dcd8d0] bg-white focus:outline-none focus:border-[#065f46]" />
+          </div>
+          <div class="sm:col-span-7">
+            <label class="block text-xs font-medium text-[#6e6b64] mb-1">ผู้ให้คำปรึกษา / ผู้ให้บริการ / แพทย์ (เว้นว่างเพื่อเซ็นชื่อได้)</label>
+            <select id="consentAdvisorSelect" class="w-full px-3 py-1.5 text-sm rounded-lg border border-[#dcd8d0] bg-white focus:outline-none focus:border-[#065f46]">
+              <option value="">(เว้นว่างไว้สำหรับลงลายมือชื่อ)</option>
+              <option value="นพ.ครองราชย์ ชูวา (ว.71328)">นพ.ครองราชย์ ชูวา (ว.71328)</option>
+              <option value="พญ.อินทุอร เลาหวิโรจน์ (ว.72082)">พญ.อินทุอร เลาหวิโรจน์ (ว.72082)</option>
+              <option value="นพ.ปวริศ พยุงพรพิสิฐ (ว.80627)">นพ.ปวริศ พยุงพรพิสิฐ (ว.80627)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3. ข้อมูลผู้ปกครอง (แสดงเฉพาะเมื่อเลือกแบบฟอร์มผู้เยาว์) -->
+        <div id="minorGuardianFields" class="hidden bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 space-y-2.5">
+          <div class="text-xs font-bold text-amber-900">ข้อมูลผู้ปกครองและผู้เยาว์ (สำหรับหนังสือยินยอมผู้ปกครอง)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-6">
+              <label class="block text-[11px] text-[#6e6b64] mb-0.5">ชื่อ-นามสกุลผู้ปกครอง (นาย/นาง/นางสาว)</label>
+              <input type="text" id="guardianName" placeholder="ชื่อผู้ปกครอง" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#dcd8d0] bg-white" />
+            </div>
+            <div class="sm:col-span-6">
+              <label class="block text-[11px] text-[#6e6b64] mb-0.5">เลขประจำตัวประชาชนผู้ปกครอง</label>
+              <input type="text" id="guardianCID" placeholder="13 หลัก" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#dcd8d0] bg-white" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-[#6e6b64] mb-0.5">ความสัมพันธ์</label>
+              <select id="guardianRelation" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#dcd8d0] bg-white">
+                <option value="บิดา">บิดา</option>
+                <option value="มารดา">มารดา</option>
+                <option value="ผู้ใช้อำนาจปกครองตามกฎหมาย">ผู้ใช้อำนาจปกครองตามกฎหมาย</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-[#6e6b64] mb-0.5">เบอร์โทรผู้ปกครอง</label>
+              <input type="text" id="guardianPhone" placeholder="เบอร์โทรติดต่อ" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#dcd8d0] bg-white" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-[#6e6b64] mb-0.5">อายุผู้เยาว์ (ปี) / วันเกิด</label>
+              <input type="text" id="minorAgeDob" placeholder="เช่น 17 ปี (01/01/2552)" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#dcd8d0] bg-white" />
+            </div>
+            <div class="sm:col-span-12">
+              <label class="block text-[11px] text-[#6e6b64] mb-0.5">ที่อยู่ปัจจุบันผู้ปกครอง</label>
+              <input type="text" id="guardianAddress" placeholder="ที่อยู่ผู้ปกครอง" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-[#dcd8d0] bg-white" />
+            </div>
+            <div class="sm:col-span-12">
+              <label class="block text-[11px] text-[#6e6b64] mb-1">ติ๊กเลือกหัตถการที่ยินยอม</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="minor-proc-chk" value="filler"> ฉีดสารเติมเต็ม (Filler)</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="minor-proc-chk" value="botox"> ฉีดโบทูลินั่ม ท็อกซิน</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="minor-proc-chk" value="subcision"> ตัดพังผืดหลุมสิว (Subcision)</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="minor-proc-chk" value="laser"> เลเซอร์ผิวหนัง / CO2 / กำจัดขน</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="minor-proc-chk" value="meso"> ฉีดบำรุงผิว / Meso / PN / Biostim</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="minor-proc-chk" value="hifu"> ยกกระชับผิว HIFU</label>
+                <label class="inline-flex items-center gap-1.5"><input type="checkbox" class="minor-proc-chk" value="mole"> กำจัดติ่งเนื้อ / ขี้แมลงวัน / ไฝ</label>
+                <label class="inline-flex items-center gap-1.5 col-span-2"><input type="checkbox" class="minor-proc-chk" value="other"> อื่น ๆ: <input type="text" id="minorOtherProc" class="px-1.5 py-0.5 border border-[#dcd8d0] rounded bg-white text-xs w-36" placeholder="ระบุ..." /></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 mt-5 pt-3 border-t border-[#f0eee9]">
+        <button type="button" onclick="closeConsentLandscapeModal()" class="px-4 py-2 rounded-lg border border-[#dcd8d0] text-sm hover:bg-[#f0eee9] cursor-pointer">ปิด</button>
+        <button type="button" onclick="printConsentLandscape()" class="px-5 py-2 rounded-lg bg-[#065f46] hover:bg-[#047857] text-white text-sm font-semibold shadow-sm flex items-center gap-2 cursor-pointer">
+          🖨️ เปิดหน้าพิมพ์ใบยินยอม (A4 แนวนอน ซ้าย-ขวา)
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ==========================================
+  // 1. CONFIGURATION & DATA SOURCES
+  // ==========================================
+  const AUTH_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR57dqvVHPx989d52sGIgPwre8_RlmE2Q725z5_Sjf3g8N7HpgxOZAISGJyBOJvoFayh0DHjtumUFov/pub?gid=1628358393&single=true&output=csv";
+  const PATIENT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQFig2q4TKU6eqBW-vSSQhAT22qJG_GlohYyng5JeFy9KtusvK8HN93gLHwAPs9-IUH304ksjIi4vAm/pub?gid=1640421990&single=true&output=csv";
+  const PROCEDURE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTbXrFs1DUNziJkbbsBnH6addu3AmKF9e9rElFiWzcmUkoK690bImXRRdRN7kZ5U52DAocTat0uAHzf/pub?gid=816840680&single=true&output=csv";
+
+  const BRANCHES = {
+    thip: {
+      key: "thip",
+      brandEn: "DR.NANA",
+      brandSub: "CLINIC",
+      nameTh: "คลินิกเวชกรรมหมอนานะ",
+      phone: "โทร. 085-1111-649 หรือ 085-608-6233",
+      address: "80/1339 หมู่ 5 ซอยทิพวัล 43 ถ.เทพารักษ์\nต.บางเมืองใหม่ อ.เมืองฯ จ.สมุทรปราการ 10270",
+      shortAddress: "80/1339 ซอยทิพวัล 43 ถ.เทพารักษ์ ต.บางเมืองใหม่ อ.เมือง จ.สมุทรปราการ 10270",
+      logoUrl: "https://lh3.googleusercontent.com/d/1wITbcAU_JcvDLSo6GCPrVMh1QR5ySsOm"
+    },
+    seacon: {
+      key: "seacon",
+      brandEn: "GUNNA",
+      brandSub: "CLINIC",
+      nameTh: "คลินิกเวชกรรมกันนะ",
+      phone: "โทร. 065-507-7655 หรือ 085-608-6233",
+      address: "ชั้น 3 ศูนย์การค้าซีคอนสแควร์ ศรีนครินทร์",
+      shortAddress: "ชั้น 3 ศูนย์การค้าซีคอนสแควร์ ศรีนครินทร์",
+      logoUrl: "https://lh3.googleusercontent.com/d/1DS_kSJ3yMCS5-ZmiywneJjph02p4rmrT"
+    }
+  };
+
+  const DOCTORS = {
+    "71328": { license: "71328", name: "นพ.ครองราชย์ ชูวา" },
+    "72082": { license: "72082", name: "พญ.อินทุอร เลาหวิโรจน์" },
+    "80627": { license: "80627", name: "นพ.ปวริศ พยุงพรพิสิฐ" }
+  };
+
+  const THAI_MONTHS = [
+    "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+    "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+  ];
+
+  let currentBranch = "thip";
+  let patients = [];
+  let procedures = [];
+  let selectedCategory = "ทั้งหมด";
+  let receiptItems = [{ code: "", name: "", price: 0, qty: 1 }];
+  let selectedPatientObj = null;
+  let isAppInitialized = false;
+
+  // ==========================================
+  // 2. AUTHENTICATION & INITIALIZATION
+  // ==========================================
+  window.addEventListener("DOMContentLoaded", () => {
+    if (sessionStorage.getItem("clinic_auth_ok") === "1") {
+      unlockAndStartApp();
+    }
+  });
+
+  async function handleLoginSubmit(e) {
+    e.preventDefault();
+    const idVal = document.getElementById("loginIdInput").value.trim();
+    const passVal = document.getElementById("loginPassInput").value.trim();
+    const errBox = document.getElementById("loginErrorMsg");
+    const submitBtn = document.getElementById("loginSubmitBtn");
+
+    errBox.classList.add("hidden");
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span>กำลังตรวจสอบสิทธิ์...</span>`;
+
+    try {
+      const csvText = await fetchCSVWithFallback(AUTH_CSV_URL, true);
+      const users = parseCSV(csvText);
+
+      const matched = users.find(u => {
+        const uId = String(u.ID || u.id || u.Id || u.Username || u.username || "").trim();
+        const uPass = String(u.password || u.Password || u.PASSWORD || u.Pass || u.pass || "").trim();
+        return uId !== "" && uId === idVal && uPass === passVal;
+      });
+
+      if (matched) {
+        sessionStorage.setItem("clinic_auth_ok", "1");
+        sessionStorage.setItem("clinic_auth_user", idVal);
+        unlockAndStartApp();
+      } else {
+        errBox.textContent = "ID หรือ Password ไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง";
+        errBox.classList.remove("hidden");
+      }
+    } catch (err) {
+      console.error(err);
+      errBox.textContent = "ไม่สามารถเชื่อมต่อฐานข้อมูลตรวจสอบสิทธิ์ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่";
+      errBox.classList.remove("hidden");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `<span>เข้าสู่ระบบ</span>`;
+    }
+  }
+
+  function unlockAndStartApp() {
+    document.getElementById("loginGate").classList.add("hidden");
+    if (!isAppInitialized) {
+      isAppInitialized = true;
+      initDates();
+      selectBranch(currentBranch);
+      renderItemsTable();
+      loadPatientsCSV();
+      loadProceduresCSV();
+    }
+  }
+
+  function logoutSystem() {
+    sessionStorage.removeItem("clinic_auth_ok");
+    sessionStorage.removeItem("clinic_auth_user");
+    document.getElementById("loginPassInput").value = "";
+    document.getElementById("loginErrorMsg").classList.add("hidden");
+    document.getElementById("loginGate").classList.remove("hidden");
+  }
+
+  function initDates() {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const yyyyBE = now.getFullYear() + 543;
+    const hh = String(now.getHours()).padStart(2, "0");
+    const min = String(now.getMinutes()).padStart(2, "0");
+
+    const dateOnly = `${dd}/${mm}/${yyyyBE}`;
+    const expireOnly = `${dd}/${mm}/${yyyyBE + 1}`;
+
+    document.getElementById("receiptDateTime").value = `${dateOnly} (${hh}:${min})`;
+    document.getElementById("courseStart").value = dateOnly;
+    document.getElementById("courseExpire").value = expireOnly;
+  }
+
+  function getThaiDateParts() {
+    const now = new Date();
+    return {
+      day: String(now.getDate()).padStart(2, "0"),
+      month: THAI_MONTHS[now.getMonth()],
+      monthNum: String(now.getMonth() + 1).padStart(2, "0"),
+      year: String(now.getFullYear() + 543)
+    };
+  }
+
+  function autoUpdateExpire() {
+    const startVal = document.getElementById("courseStart").value.trim();
+    const parts = startVal.split("/");
+    if (parts.length === 3 && !isNaN(parseInt(parts[2], 10))) {
+      const nextYear = parseInt(parts[2], 10) + 1;
+      document.getElementById("courseExpire").value = `${parts[0]}/${parts[1]}/${nextYear}`;
+    }
+  }
+
+  function selectBranch(branchKey) {
+    currentBranch = branchKey;
+    document.querySelectorAll(".branch-btn").forEach(btn => {
+      const isSelected = btn.dataset.branch === branchKey;
+      btn.classList.remove("border-2", "border-[#7f1d1d]", "bg-[#fef2f2]", "border-[#1e3a5f]", "bg-[#eff6ff]", "border", "border-[#dcd8d0]", "bg-white");
+      if (isSelected && branchKey === "thip") {
+        btn.classList.add("border-2", "border-[#7f1d1d]", "bg-[#fef2f2]");
+      } else if (isSelected && branchKey === "seacon") {
+        btn.classList.add("border-2", "border-[#1e3a5f]", "bg-[#eff6ff]");
+      } else {
+        btn.classList.add("border", "border-[#dcd8d0]", "bg-white");
+      }
+    });
+
+    const noLabel = document.getElementById("receiptNoLabel");
+    const noInput = document.getElementById("receiptNo");
+    if (branchKey === "seacon") {
+      noLabel.innerHTML = `เลขที่ใบเสร็จ (NO.) <span class="text-red-600 font-bold">*บังคับกรอก</span>`;
+      noInput.classList.add("border-blue-300", "bg-blue-50/30");
+      if (!noInput.value.trim()) {
+        const savedSeaconNo = localStorage.getItem("clinic_seacon_last_no");
+        if (savedSeaconNo) noInput.value = savedSeaconNo;
+      }
+    } else {
+      noLabel.textContent = "เลขที่ใบเสร็จ (NO. - เว้นว่างได้)";
+      noInput.classList.remove("border-blue-300", "bg-blue-50/30", "border-red-500", "bg-red-50");
+    }
+  }
+
+  function onReceiptNoInput(val) {
+    const noInput = document.getElementById("receiptNo");
+    if (val.trim() !== "") {
+      noInput.classList.remove("border-red-500", "bg-red-50");
+      if (currentBranch === "seacon") {
+        localStorage.setItem("clinic_seacon_last_no", val.trim());
+      }
+    }
+  }
+
+  function incrementReceiptNoStr(str) {
+    const trimmed = str.trim();
+    const match = trimmed.match(/^(.*?)(\d+)$/);
+    if (!match) return trimmed;
+    const prefix = match[1];
+    const numStr = match[2];
+    const nextNum = String(parseInt(numStr, 10) + 1).padStart(numStr.length, "0");
+    return `${prefix}${nextNum}`;
+  }
+
+  async function handleReloadPatients() {
+    if (currentBranch === "seacon") {
+      const noInput = document.getElementById("receiptNo");
+      const currentVal = noInput.value.trim() || localStorage.getItem("clinic_seacon_last_no") || "";
+      if (currentVal) {
+        const nextVal = incrementReceiptNoStr(currentVal);
+        noInput.value = nextVal;
+        localStorage.setItem("clinic_seacon_last_no", nextVal);
+        noInput.classList.remove("border-red-500", "bg-red-50");
+      }
+    }
+    await loadPatientsCSV(true);
+  }
+
+  // ==========================================
+  // 3. CSV FETCH WITH CORS FALLBACK & PARSER
+  // ==========================================
+  async function fetchCSVWithFallback(baseUrl, forceReload = false) {
+    const targetUrl = forceReload ? `${baseUrl}&_t=${Date.now()}` : baseUrl;
+    const attempts = [
+      () => fetch(targetUrl, { cache: "no-store" }).then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.text();
+      }),
+      () => fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`).then(r => {
+        if (!r.ok) throw new Error(`Proxy1 ${r.status}`);
+        return r.text();
+      }),
+      () => fetch(`https://corsproxy.io/?${encodeURIComponent(targetUrl)}`).then(r => {
+        if (!r.ok) throw new Error(`Proxy2 ${r.status}`);
+        return r.text();
+      })
+    ];
+
+    let lastError = null;
+    for (const attempt of attempts) {
+      try {
+        const text = await attempt();
+        if (text && !text.trim().startsWith("<!DOCTYPE html") && text.includes(",")) {
+          return text;
+        }
+      } catch (err) {
+        lastError = err;
+      }
+    }
+    throw lastError || new Error("ไม่สามารถโหลดข้อมูล CSV ได้");
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let val = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1];
+
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          val += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          val += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(val.trim());
+          val = "";
+        } else if (ch === "\r" && next === "\n") {
+          row.push(val.trim());
+          rows.push(row);
+          row = [];
+          val = "";
+          i++;
+        } else if (ch === "\n" || ch === "\r") {
+          row.push(val.trim());
+          rows.push(row);
+          row = [];
+          val = "";
+        } else {
+          val += ch;
+        }
+      }
+    }
+    if (val.length > 0 || row.length > 0) {
+      row.push(val.trim());
+      rows.push(row);
+    }
+
+    if (rows.length < 2) return [];
+    const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim());
+    return rows.slice(1).filter(r => r.some(cell => cell !== "")).map(r => {
+      const obj = {};
+      headers.forEach((h, idx) => {
+        obj[h] = r[idx] !== undefined ? r[idx] : "";
+      });
+      return obj;
+    });
+  }
+
+  // ==========================================
+  // 4. LOAD PATIENTS & SEARCH
+  // ==========================================
+  async function loadPatientsCSV(forceReload = false) {
+    const statusEl = document.getElementById("patientStatus");
+    statusEl.textContent = "กำลังโหลดรายชื่อคนไข้...";
+    statusEl.className = "text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200";
+
+    try {
+      const csvText = await fetchCSVWithFallback(PATIENT_CSV_URL, forceReload);
+      patients = parseCSV(csvText);
+      statusEl.textContent = `คนไข้พร้อมใช้งาน (${patients.length} ราย)`;
+      statusEl.className = "text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200";
+      if (forceReload) showToast(`โหลดรายชื่อคนไข้สำเร็จ (${patients.length} ราย)`);
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = "โหลดรายชื่อไม่สำเร็จ (พิมพ์กรอกเองได้)";
+      statusEl.className = "text-xs px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200";
+    }
+  }
+
+  const searchInput = document.getElementById("patientSearch");
+  const resultsBox = document.getElementById("searchResults");
+
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      resultsBox.classList.add("hidden");
+      return;
+    }
+
+    const matches = patients.filter(p => {
+      return (
+        (p.HN && p.HN.toLowerCase().includes(q)) ||
+        (p.ThName && p.ThName.toLowerCase().includes(q)) ||
+        (p.EngName && p.EngName.toLowerCase().includes(q)) ||
+        (p.CID && p.CID.toLowerCase().includes(q)) ||
+        (p.PhoneNumber && p.PhoneNumber.toLowerCase().includes(q))
+      );
+    }).slice(0, 25);
+
+    if (matches.length === 0) {
+      resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-[#6e6b64]">ไม่พบข้อมูลที่ตรงกับ "${escapeHtml(searchInput.value)}"</div>`;
+      resultsBox.classList.remove("hidden");
+      return;
+    }
+
+    resultsBox.innerHTML = matches.map((p, idx) => {
+      const displayName = p.ThName || p.EngName || "-";
+      const subName = p.ThName && p.EngName ? ` (${p.EngName})` : "";
+      return `
+        <div class="search-item px-3 py-2 border-b border-[#f0eee9] hover:bg-[#f7f6f2] cursor-pointer transition" data-idx="${idx}">
+          <div class="text-sm font-semibold text-[#2b2b2b]">HN: ${escapeHtml(p.HN || "-")} — ${escapeHtml(displayName)}${escapeHtml(subName)}</div>
+          <div class="text-xs text-[#6e6b64]">CID: ${escapeHtml(p.CID || "-")} | โทร: ${escapeHtml(p.PhoneNumber || "-")}</div>
+        </div>
+      `;
+    }).join("");
+
+    resultsBox.querySelectorAll(".search-item[data-idx]").forEach(el => {
+      el.addEventListener("click", () => {
+        const p = matches[Number(el.dataset.idx)];
+        fillPatientData(p);
+        resultsBox.classList.add("hidden");
+        searchInput.value = "";
+      });
+    });
+
+    resultsBox.classList.remove("hidden");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".search-wrap")) {
+      resultsBox.classList.add("hidden");
+    }
+  });
+
+  function fillPatientData(p) {
+    selectedPatientObj = p;
+    document.getElementById("pHN").value = p.HN || "";
+    document.getElementById("pName").value = p.ThName || p.EngName || "";
+    document.getElementById("pCID").value = p.CID || "";
+    document.getElementById("pAddress").value = p.Address || "";
+    if (p.PhoneNumber) document.getElementById("consentPhone").value = p.PhoneNumber;
+    showToast(`ดึงข้อมูล HN: ${p.HN || "-"} เรียบร้อย`);
+  }
+
+  // ==========================================
+  // 5. LOAD PROCEDURE PRESET BUTTONS FROM SHEETS
+  // ==========================================
+  function getContrastColor(bgColor) {
+    if (!bgColor) return "#1f2937";
+    const ctx = document.createElement("canvas").getContext("2d");
+    ctx.fillStyle = bgColor;
+    const computed = ctx.fillStyle;
+    if (!computed || !computed.startsWith("#")) return "#1f2937";
+    const hex = computed.replace("#", "");
+    const r = parseInt(hex.substring(0, 2), 16);
+    const g = parseInt(hex.substring(2, 4), 16);
+    const b = parseInt(hex.substring(4, 6), 16);
+    const yiq = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+    return yiq >= 138 ? "#111827" : "#ffffff";
+  }
+
+  async function loadProceduresCSV(forceReload = false) {
+    const statusEl = document.getElementById("procStatus");
+    const grid = document.getElementById("procGrid");
+    statusEl.textContent = "กำลังโหลดรายการหัตถการ...";
+    statusEl.className = "text-xs px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200";
+
+    try {
+      const csvText = await fetchCSVWithFallback(PROCEDURE_CSV_URL, forceReload);
+      const rawRows = parseCSV(csvText);
+
+      const mapped = rawRows.map(r => {
+        const keys = Object.keys(r);
+        const codeVal = r.Code ?? r.code ?? r["รหัส"] ?? (keys[0] ? r[keys[0]] : "");
+        const nameVal = r.Name ?? r.name ?? r["รายการ"] ?? r["ชื่อรายการ"] ?? (keys[1] ? r[keys[1]] : "");
+        const priceRaw = r.Price ?? r.price ?? r["ราคา"] ?? (keys[2] ? r[keys[2]] : "0");
+        const catRaw = r.Categories ?? r.categories ?? r.Category ?? r.category ?? r["หมวดหมู่"] ?? (keys[3] ? r[keys[3]] : "");
+        const colorVal = r.Color ?? r.color ?? r["สี"] ?? "#f5f4f0";
+
+        const cleanPrice = Number(String(priceRaw).replace(/[^0-9.-]/g, "")) || 0;
+        return {
+          code: String(codeVal || "").trim(),
+          name: String(nameVal || "").trim(),
+          price: cleanPrice,
+          category: String(catRaw || "").trim() || "ทั่วไป",
+          color: String(colorVal || "").trim() || "#f5f4f0"
+        };
+      }).filter(item => item.code !== "" || item.name !== "");
+
+      procedures = mapped;
+      selectedCategory = "ทั้งหมด";
+      renderCategoryTabs();
+      renderProcButtons();
+      statusEl.textContent = `หัตถการ (${procedures.length} รายการ)`;
+      statusEl.className = "text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200";
+      if (forceReload) showToast(`โหลดปุ่มหัตถการสำเร็จ (${procedures.length} รายการ)`);
+    } catch (err) {
+      console.error(err);
+      statusEl.textContent = "โหลดรายการหัตถการไม่สำเร็จ";
+      statusEl.className = "text-xs px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200";
+      grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-red-600">ไม่สามารถโหลดรายการหัตถการได้ กรุณากดปุ่ม ↻ รีโหลดปุ่ม อีกครั้ง</div>`;
+    }
+  }
+
+  function renderCategoryTabs() {
+    const container = document.getElementById("catTabs");
+    const uniqueCats = [...new Set(procedures.map(p => p.category).filter(Boolean))];
+    const cats = ["ทั้งหมด", ...uniqueCats];
+
+    container.innerHTML = cats.map(c => {
+      const count = c === "ทั้งหมด" ? procedures.length : procedures.filter(p => p.category === c).length;
+      const isActive = c === selectedCategory;
+      return `
+        <button type="button" onclick="selectCategory('${escapeHtml(c)}')"
+          class="px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+            isActive
+              ? "bg-[#2b2b2b] text-white border-[#2b2b2b]"
+              : "bg-[#f7f6f2] text-[#6e6b64] border-[#dcd8d0] hover:bg-[#f0eee9] hover:text-[#2b2b2b]"
+          }">
+          ${escapeHtml(c)} <span class="opacity-75">(${count})</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function selectCategory(cat) {
+    selectedCategory = cat;
+    renderCategoryTabs();
+    renderProcButtons();
+  }
+
+  function renderProcButtons() {
+    const q = document.getElementById("procFilter").value.trim().toLowerCase();
+    const filtered = procedures.filter(p => {
+      const matchCat = selectedCategory === "ทั้งหมด" || p.category === selectedCategory;
+      const matchQuery = !q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+
+    const grid = document.getElementById("procGrid");
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#6e6b64]">ไม่พบรายการหัตถการที่ค้นหา</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((p, idx) => {
+      const bgStyle = p.color && p.color.startsWith("#") ? p.color : "#f5f4f0";
+      const textColor = getContrastColor(bgStyle);
+      return `
+        <button type="button" data-pidx="${idx}" style="background-color: ${escapeHtml(bgStyle)}; color: ${textColor};"
+          class="proc-preset-btn text-left p-2.5 rounded-xl border border-black/15 hover:brightness-95 active:scale-[0.98] transition flex flex-col justify-between min-h-[82px] shadow-xs cursor-pointer">
+          <div class="w-full">
+            <div class="flex items-baseline justify-between gap-1.5 flex-wrap">
+              <span class="font-code text-base sm:text-lg font-extrabold tracking-tight leading-none">${escapeHtml(p.code || "-")}</span>
+              <span class="font-code text-base sm:text-lg font-extrabold tracking-tight leading-none">${p.price.toLocaleString()}฿</span>
+            </div>
+            <div class="text-sm font-semibold leading-snug mt-1.5 line-clamp-2 opacity-95">${escapeHtml(p.name)}</div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    grid.querySelectorAll(".proc-preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = filtered[Number(btn.dataset.pidx)];
+        applyPresetItem(item);
+      });
+    });
+  }
+
+  // ==========================================
+  // 6. RECEIPT ITEMS TABLE (FULLY EDITABLE)
+  // ==========================================
+  function applyPresetItem(preset) {
+    if (receiptItems.length === 1 && !receiptItems[0].code && !receiptItems[0].name && receiptItems[0].price === 0) {
+      receiptItems = [];
+    }
+
+    const separateMode = document.getElementById("separateLineMode").checked;
+    if (!separateMode) {
+      const existing = receiptItems.find(
+        item => item.code === preset.code && item.name === preset.name && item.price === preset.price
+      );
+      if (existing) {
+        existing.qty += 1;
+        renderItemsTable();
+        showToast(`เพิ่มจำนวน ${preset.code || preset.name} เป็น ${existing.qty}`);
+        return;
+      }
+    }
+
+    receiptItems.push({
+      code: preset.code,
+      name: preset.name,
+      price: preset.price,
+      qty: 1
+    });
+    renderItemsTable();
+    showToast(`เพิ่มรายการ: ${preset.code || preset.name}`);
+  }
+
+  function addEmptyRow() {
+    receiptItems.push({ code: "", name: "", price: 0, qty: 1 });
+    renderItemsTable();
+  }
+
+  function addDiscountRow() {
+    receiptItems.push({ code: "DISC", name: "ส่วนลดพิเศษ", price: -500, qty: 1 });
+    renderItemsTable();
+  }
+
+  function removeRow(index) {
+    receiptItems.splice(index, 1);
+    if (receiptItems.length === 0) {
+      receiptItems.push({ code: "", name: "", price: 0, qty: 1 });
+    }
+    renderItemsTable();
+  }
+
+  function updateItemField(index, field, value) {
+    if (field === "price" || field === "qty") {
+      receiptItems[index][field] = Number(value) || 0;
+    } else {
+      receiptItems[index][field] = value;
+    }
+    recalcTotals();
+    const rowTotalEl = document.getElementById(`row-total-${index}`);
+    if (rowTotalEl) {
+      rowTotalEl.textContent = (receiptItems[index].price * receiptItems[index].qty).toLocaleString();
+    }
+  }
+
+  function renderItemsTable() {
+    const tbody = document.getElementById("itemsBody");
+    tbody.innerHTML = receiptItems.map((item, idx) => `
+      <tr class="hover:bg-[#fcfbf9]">
+        <td class="py-1.5 px-1.5">
+          <input type="text" value="${escapeHtml(item.code)}" onchange="updateItemField(${idx}, 'code', this.value)" placeholder="รหัส"
+            class="w-full px-2 py-1 text-xs font-code rounded border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+        </td>
+        <td class="py-1.5 px-1.5">
+          <input type="text" value="${escapeHtml(item.name)}" onchange="updateItemField(${idx}, 'name', this.value)" placeholder="ชื่อรายการ / หัตถการ"
+            class="w-full px-2 py-1 text-xs rounded border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+        </td>
+        <td class="py-1.5 px-1.5">
+          <input type="number" step="any" value="${item.price}" oninput="updateItemField(${idx}, 'price', this.value)"
+            class="w-full px-2 py-1 text-xs text-right rounded border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+        </td>
+        <td class="py-1.5 px-1.5">
+          <input type="number" step="1" min="1" value="${item.qty}" oninput="updateItemField(${idx}, 'qty', this.value)"
+            class="w-full px-2 py-1 text-xs text-right rounded border border-[#dcd8d0] focus:outline-none focus:border-[#7f1d1d]" />
+        </td>
+        <td id="row-total-${idx}" class="py-1.5 px-2 text-right text-xs font-bold text-[#2b2b2b]">
+          ${(item.price * item.qty).toLocaleString()}
+        </td>
+        <td class="py-1.5 px-1 text-center">
+          <button type="button" onclick="removeRow(${idx})" title="ลบแถวนี้"
+            class="w-6 h-6 rounded bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition cursor-pointer">✕</button>
+        </td>
+      </tr>
+    `).join("");
+    recalcTotals();
+  }
+
+  function recalcTotals() {
+    const total = receiptItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const deposit = Number(document.getElementById("depositAmount").value) || 0;
+    const net = Math.max(0, total - deposit);
+
+    document.getElementById("sumTotal").textContent = total.toLocaleString();
+    document.getElementById("sumDeposit").textContent = deposit.toLocaleString();
+    document.getElementById("sumNet").textContent = net.toLocaleString();
+  }
+
+  function confirmResetModal() {
+    document.getElementById("confirmModal").classList.remove("hidden");
+  }
+
+  function closeConfirmModal() {
+    document.getElementById("confirmModal").classList.add("hidden");
+  }
+
+  function executeResetReceipt() {
+    document.getElementById("pHN").value = "";
+    document.getElementById("pName").value = "";
+    document.getElementById("pCID").value = "";
+    document.getElementById("pAddress").value = "";
+    if (currentBranch !== "seacon") {
+      document.getElementById("receiptNo").value = "";
+    }
+    document.getElementById("depositAmount").value = "800";
+    document.getElementById("depositDate").value = "";
+    selectedPatientObj = null;
+    initDates();
+    receiptItems = [{ code: "", name: "", price: 0, qty: 1 }];
+    renderItemsTable();
+    closeConfirmModal();
+    showToast("ล้างข้อมูลเรียบร้อยแล้ว");
+  }
+
+  // ==========================================
+  // 6.5 MEDICAL CERTIFICATES (PORTRAIT)
+  // ==========================================
+  let selectedMedFormType = "opinion";
+
+  function openMedicalFormsModal() {
+    if (selectedPatientObj) {
+      if (selectedPatientObj.DOB) document.getElementById("medDOB").value = selectedPatientObj.DOB;
+      if (selectedPatientObj.AgeOnCard) document.getElementById("medAge").value = selectedPatientObj.AgeOnCard;
+      if (selectedPatientObj.Sex) {
+        const s = selectedPatientObj.Sex.toLowerCase();
+        document.getElementById("medSex").value = (s.includes("m") && !s.includes("fe")) || s.includes("ชาย") ? "ชาย" : "หญิง";
+      }
+    }
+    selectMedFormType(selectedMedFormType);
+    onDoctorSelectChange();
+    document.getElementById("medFormsModal").classList.remove("hidden");
+  }
+
+  function closeMedicalFormsModal() {
+    document.getElementById("medFormsModal").classList.add("hidden");
+  }
+
+  function selectMedFormType(type) {
+    selectedMedFormType = type;
+    document.querySelectorAll(".med-form-btn").forEach(btn => {
+      const active = btn.dataset.formtype === type;
+      btn.classList.remove("border-2", "border-[#1e3a5f]", "bg-[#eff6ff]", "border", "border-[#dcd8d0]", "bg-white");
+      if (active) {
+        btn.classList.add("border-2", "border-[#1e3a5f]", "bg-[#eff6ff]");
+      } else {
+        btn.classList.add("border", "border-[#dcd8d0]", "bg-white");
+      }
+    });
+
+    document.getElementById("driverVitalsWrap").classList.toggle("hidden", type !== "driver");
+    document.getElementById("medOpinionFieldsWrap").classList.remove("hidden");
+  }
+
+  function onDoctorSelectChange() {
+    const code = document.getElementById("medDoctorSelect").value;
+    document.getElementById("medDoctorLicensePreview").textContent = `ว.${code}`;
+  }
+
+  function printSelectedMedicalForm() {
+    const branch = BRANCHES[currentBranch];
+    const docCode = document.getElementById("medDoctorSelect").value;
+    const doctor = DOCTORS[docCode] || DOCTORS["71328"];
+    const pName = document.getElementById("pName").value.trim();
+    const pCID = document.getElementById("pCID").value.trim();
+    const pAddress = document.getElementById("pAddress").value.trim();
+    const pAge = document.getElementById("medAge").value.trim();
+    const diagnosis = document.getElementById("medDiagnosis").value.trim();
+    const comment = document.getElementById("medComment").value.trim();
+    const pWeight = document.getElementById("medWeight").value.trim();
+    const pHeight = document.getElementById("medHeight").value.trim();
+    const pBP = document.getElementById("medBP").value.trim();
+    const pHR = document.getElementById("medHR").value.trim();
+
+    const dt = getThaiDateParts();
+    const fullThaiDate = `${dt.day} ${dt.month} พ.ศ. ${dt.year}`;
+
+    const headerHTML = `
+      <div class="doc-header">
+        <div class="doc-clinic">
+          <img src="${branch.logoUrl}" alt="${branch.brandEn}" class="doc-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div class="doc-logo-fallback" style="display:none;">
+            <div style="font-weight:700; font-size:11pt;">${branch.brandEn}</div>
+            <div style="font-size:8pt; letter-spacing:1.5px;">${branch.brandSub}</div>
+          </div>
+          <div>
+            <div style="font-weight:700; font-size:12pt;">${branch.nameTh}</div>
+            <div style="font-size:9.5pt;">${branch.phone}</div>
+            <div style="font-size:9.5pt;">${branch.shortAddress}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    let bodyHTML = "";
+    let docTitle = "";
+
+    if (selectedMedFormType === "opinion") {
+      docTitle = "ใบความเห็นแพทย์";
+      bodyHTML = `
+        ${headerHTML}
+        <h1 class="form-title">ใบความเห็นแพทย์</h1>
+        <div class="form-body" style="line-height:1.85;">
+          <p><strong>แพทย์ผู้ตรวจ</strong></p>
+          <p>
+            ข้าพเจ้า <span class="fill" style="min-width:250px;">${escapeHtml(doctor.name)}</span>
+            ผู้ประกอบวิชาชีพเวชกรรมใบอนุญาตเลขที่ <span class="fill" style="min-width:110px;">ว.${escapeHtml(doctor.license)}</span>
+          </p>
+          <p>
+            สถานที่ประกอบเวชกรรมหรือสถานที่ปฏิบัติงานประจำ <span class="fill" style="min-width:340px;">${escapeHtml(branch.nameTh)}</span>
+          </p>
+          <p style="margin-top:8px;">
+            หนังสือรับรองฉบับนี้ ขอรับรองว่าข้าพเจ้า แพทย์ผู้ตรวจผู้มีชื่อข้างต้นนี้ ได้ทำการตรวจร่างกายบุคคลดังต่อไปนี้
+          </p>
+          <p>
+            ชื่อ-นามสกุล <span class="fill" style="min-width:260px;">${escapeHtml(pName)}</span>
+            &nbsp;&nbsp;อายุ <span class="fill" style="min-width:60px; text-align:center;">${escapeHtml(pAge)}</span> ปี
+          </p>
+          <p>
+            เลขที่ประจำตัวประชาชน <span class="fill" style="min-width:220px;">${escapeHtml(pCID)}</span>
+          </p>
+          <p>
+            สถานที่อยู่: <span class="fill" style="min-width:480px;">${escapeHtml(pAddress)}</span>
+          </p>
+          <p>
+            ณ สถานที่ตรวจ: <span class="fill" style="min-width:280px;">${escapeHtml(branch.nameTh)}</span>
+            &nbsp;&nbsp;เมื่อวันที่ <span class="fill" style="min-width:150px;">${escapeHtml(fullThaiDate)}</span>
+          </p>
+          <p style="margin-top:10px;">จากการตรวจร่างกายของผู้มีชื่อข้างต้นแล้ว ขอให้ความเห็นดังต่อไปนี้</p>
+          <p>
+            <strong>วินิจฉัยโรค:</strong> <span class="fill" style="min-width:480px;">${escapeHtml(diagnosis)}</span>
+          </p>
+          <p>
+            <strong>สรุปความเห็น:</strong> <span class="fill" style="min-width:470px;">${escapeHtml(comment)}</span>
+          </p>
+          <p style="margin-top:10px;">
+            ใบรับรองฉบับนี้ออกให้เมื่อวันที่ <span class="fill" style="min-width:180px;">${escapeHtml(fullThaiDate)}</span>
+            &nbsp;&nbsp;ขอรับรองว่าข้อความข้างต้นเป็นความจริง
+          </p>
+
+          <div class="sig-grid" style="margin-top:42px;">
+            <div class="sig-box">
+              <div>ลงชื่อแพทย์ผู้ตรวจ ....................................................</div>
+              <div>( ${escapeHtml(doctor.name)} )</div>
+              <div>ใบอนุญาตประกอบวิชาชีพเวชกรรม ว.${escapeHtml(doctor.license)}</div>
+            </div>
+            <div class="sig-box">
+              <div>ลายมือชื่อผู้รับการตรวจ ....................................................</div>
+              <div>( ${escapeHtml(pName) || "...................................................."} )</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (selectedMedFormType === "cert") {
+      docTitle = "ใบรับรองแพทย์ 5 โรค";
+      bodyHTML = `
+        ${headerHTML}
+        <h1 class="form-title">ใบรับรองแพทย์</h1>
+        <div class="form-body" style="line-height:1.75;">
+          <div style="text-align:right;">
+            สถานที่ตรวจ <span class="fill" style="min-width:210px; text-align:left;">${escapeHtml(branch.nameTh)}</span><br/>
+            วันที่ <span class="fill" style="min-width:40px; text-align:center;">${escapeHtml(dt.day)}</span>
+            เดือน <span class="fill" style="min-width:100px; text-align:center;">${escapeHtml(dt.month)}</span>
+            พ.ศ. <span class="fill" style="min-width:60px; text-align:center;">${escapeHtml(dt.year)}</span>
+          </div>
+
+          <p style="margin-top:8px;">
+            ข้าพเจ้า นายแพทย์/แพทย์หญิง <span class="fill" style="min-width:230px;">${escapeHtml(doctor.name)}</span>
+            ใบอนุญาตประกอบวิชาชีพเวชกรรมเลขที่ <span class="fill" style="min-width:95px;">ว.${escapeHtml(doctor.license)}</span>
+          </p>
+          <p>
+            สถานที่ประกอบวิชาชีพเวชกรรม หรือสถานที่ปฏิบัติงานประจำ หรืออยู่ที่ <span class="fill" style="min-width:310px;">${escapeHtml(branch.nameTh)}</span>
+          </p>
+          <p>
+            ได้ตรวจร่างกาย นาย/นาง/นางสาว <span class="fill" style="min-width:240px;">${escapeHtml(pName)}</span>
+            เลขประจำตัวประชาชน <span class="fill" style="min-width:155px;">${escapeHtml(pCID)}</span>
+          </p>
+          <p>
+            สถานที่อยู่ที่สามารถติดต่อได้ <span class="fill" style="min-width:440px;">${escapeHtml(pAddress)}</span>
+          </p>
+          <p>
+            แล้ว เมื่อวันที่ <span class="fill" style="min-width:45px; text-align:center;">${escapeHtml(dt.day)}</span>
+            เดือน <span class="fill" style="min-width:110px; text-align:center;">${escapeHtml(dt.month)}</span>
+            พ.ศ. <span class="fill" style="min-width:65px; text-align:center;">${escapeHtml(dt.year)}</span>
+            &nbsp;ขอรับรองว่า นาย/นาง/นางสาว <span class="fill" style="min-width:170px;">${escapeHtml(pName)}</span> ไม่เป็นโรคต่อไปนี้
+          </p>
+          <div style="padding-left:28px;">
+            <div>(1) วัณโรคในระยะแพร่กระจายเชื้อ</div>
+            <div>(2) โรคเท้าช้างในระยะที่ปรากฏอาการเป็นที่รังเกียจแก่สังคม</div>
+            <div>(3) โรคติดยาเสพติดให้โทษ</div>
+            <div>(4) โรคพิษสุราเรื้อรัง</div>
+            <div>(5) โรคติดต่อร้ายแรงหรือโรคเรื้อรังที่ปรากฏอาการเด่นชัดหรือรุนแรงและเป็นอุปสรรคต่อการปฏิบัติงานในหน้าที่ตามที่ ก.พ. กำหนด</div>
+            <div>(6) .............................................................................................................. (ถ้าหากจำเป็นต้องตรวจหาโรคที่เกี่ยวข้องกับการปฏิบัติงานของผู้รับการตรวจให้ระบุในข้อนี้)</div>
+          </div>
+          <p style="margin-top:8px;">
+            <strong>สรุปความเห็นและข้อแนะนำของแพทย์</strong> <span class="fill" style="min-width:390px;">${escapeHtml(comment)}</span>
+          </p>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:34px;">
+            <div class="sig-box" style="width:52%;">
+              <div>ลงชื่อ .................................................... แพทย์ผู้ตรวจร่างกาย</div>
+              <div>( ${escapeHtml(doctor.name)} )</div>
+              <div>ใบอนุญาตประกอบวิชาชีพเวชกรรม ว.${escapeHtml(doctor.license)}</div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px; font-size:9pt; color:#333; border-top:1px solid #ccc; padding-top:8px;">
+            <strong>หมายเหตุ</strong> (1) ต้องเป็นแพทย์ซึ่งได้ขึ้นทะเบียนรับใบอนุญาตประกอบวิชาชีพเวชกรรม<br/>
+            (2) ให้แสดงว่าเป็นผู้มีร่างกายสมบูรณ์เพียงใด หรือหายจากโรคที่เป็นเหตุให้ออกจากราชการ ใบรับรองแพทย์ฉบับนี้ให้ใช้ได้ 1 เดือน นับแต่วันที่ตรวจร่างกาย
+          </div>
+        </div>
+      `;
+    } else if (selectedMedFormType === "driver") {
+      docTitle = "ใบรับรองแพทย์ (ใบขับขี่)";
+      bodyHTML = `
+        <h1 class="form-title" style="margin-top:0;">ใบรับรองแพทย์ (สำหรับใบอนุญาตขับรถ)</h1>
+        <div style="text-align:right; font-size:9.5pt; margin-bottom:6px;">
+          เล่มที่ .......................... เลขที่ ..........................
+        </div>
+
+        <div class="section-box">
+          <div style="font-weight:700; text-decoration:underline; margin-bottom:4px;">ส่วนที่ 1 ของผู้ขอรับใบรับรองสุขภาพ</div>
+          <p>
+            ข้าพเจ้า นาย/นาง/นางสาว <span class="fill" style="min-width:250px;">${escapeHtml(pName)}</span>
+            หมายเลขบัตรประจำตัวประชาชน <span class="fill" style="min-width:150px;">${escapeHtml(pCID)}</span>
+          </p>
+          <p>
+            สถานที่อยู่ (ที่สามารถติดต่อได้) <span class="fill" style="min-width:440px;">${escapeHtml(pAddress)}</span>
+          </p>
+          <p>ข้าพเจ้าขอใบรับรองสุขภาพ โดยมีประวัติสุขภาพดังนี้</p>
+          <table class="hist-table">
+            <tr><td style="width:45%;">1. โรคประจำตัว</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
+            <tr><td>2. อุบัติเหตุ และ ผ่าตัด</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
+            <tr><td>3. เคยเข้ารับการรักษาในโรงพยาบาล</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
+            <tr><td>4. โรคลมชัก *</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
+            <tr><td>5. ประวัติอื่นที่สำคัญ</td><td>☐ ไม่มี &nbsp;&nbsp; ☐ มี (ระบุ) ........................................................</td></tr>
+          </table>
+          <div style="font-size:8.5pt; margin-top:2px;">* ในกรณีมีโรคลมชัก ให้แนบประวัติการรักษาจากแพทย์ผู้รักษาว่าท่านปลอดจากอาการชักมากกว่า 1 ปี เพื่ออนุญาตให้ขับรถได้</div>
+          <div style="display:flex; justify-content:flex-end; margin-top:10px; text-align:center;">
+            <div>
+              ลงชื่อ .................................................... ผู้ขอรับใบรับรอง<br/>
+              วันที่ ${escapeHtml(dt.day)} เดือน ${escapeHtml(dt.month)} พ.ศ. ${escapeHtml(dt.year)}
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box" style="margin-top:8px;">
+          <div style="font-weight:700; text-decoration:underline; margin-bottom:4px;">ส่วนที่ 2 ของแพทย์</div>
+          <div style="text-align:right;">
+            สถานที่ตรวจ <span class="fill" style="min-width:210px; text-align:left;">${escapeHtml(branch.nameTh)}</span>
+            &nbsp;วันที่ ${escapeHtml(dt.day)} เดือน ${escapeHtml(dt.month)} พ.ศ. ${escapeHtml(dt.year)}
+          </div>
+          <p>
+            (1) ข้าพเจ้า นายแพทย์/แพทย์หญิง <span class="fill" style="min-width:220px;">${escapeHtml(doctor.name)}</span>
+            ใบอนุญาตประกอบวิชาชีพเวชกรรมเลขที่ <span class="fill" style="min-width:85px;">ว.${escapeHtml(doctor.license)}</span>
+          </p>
+          <p>
+            สถานพยาบาลชื่อ <span class="fill" style="min-width:200px;">${escapeHtml(branch.nameTh)}</span>
+            ที่อยู่ <span class="fill" style="min-width:290px;">${escapeHtml(branch.shortAddress)}</span>
+          </p>
+          <p>
+            ได้ตรวจร่างกาย นาย/นาง/นางสาว <span class="fill" style="min-width:240px;">${escapeHtml(pName)}</span>
+            แล้วเมื่อวันที่ ${escapeHtml(dt.day)} เดือน ${escapeHtml(dt.month)} พ.ศ. ${escapeHtml(dt.year)} มีรายละเอียดดังนี้
+          </p>
+          <p>
+            น้ำหนักตัว <span class="fill" style="min-width:45px; text-align:center;">${escapeHtml(pWeight)}</span> กก.
+            &nbsp;ความสูง <span class="fill" style="min-width:45px; text-align:center;">${escapeHtml(pHeight)}</span> เซนติเมตร
+            &nbsp;ความดันโลหิต <span class="fill" style="min-width:65px; text-align:center;">${escapeHtml(pBP)}</span> มม.ปรอท
+            &nbsp;ชีพจร <span class="fill" style="min-width:45px; text-align:center;">${escapeHtml(pHR)}</span> ครั้ง/นาที
+          </p>
+          <p>
+            สภาพร่างกายทั่วไป &nbsp;☐ อยู่ในเกณฑ์ปกติ &nbsp;&nbsp;☐ ผิดปกติ (ระบุ) ....................................................................
+          </p>
+          <p>
+            ขอรับรองว่า บุคคลดังกล่าว ไม่เป็นผู้มีร่างกายทุพพลภาพจนไม่สามารถปฏิบัติหน้าที่ได้ ไม่ปรากฏอาการของโรคจิต หรือจิตฟั่นเฟือน หรือปัญญาอ่อน ไม่ปรากฏอาการของการติดยาเสพติดให้โทษ และอาการของโรคพิษสุราเรื้อรัง และไม่ปรากฏอาการและอาการแสดงของโรคต่อไปนี้
+          </p>
+          <div style="padding-left:20px;">
+            <div>1. โรคเรื้อนในระยะติดต่อ หรือในระยะที่ปรากฏอาการเป็นที่รังเกียจแก่สังคม</div>
+            <div>2. วัณโรคในระยะอันตราย</div>
+            <div>3. โรคเท้าช้างในระยะที่ปรากฏอาการเป็นที่รังเกียจแก่สังคม</div>
+            <div>4. อื่น ๆ (ถ้ามี) ..........................................................................................................</div>
+          </div>
+          <p>
+            (2) สรุปความเห็นและข้อแนะนำของแพทย์ <span class="fill" style="min-width:360px;">${escapeHtml(comment)}</span>
+          </p>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:16px; text-align:center;">
+            <div>
+              ลงชื่อ .................................................... แพทย์ผู้ตรวจร่างกาย<br/>
+              ( ${escapeHtml(doctor.name)} • ว.${escapeHtml(doctor.license)} )
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:6px; font-size:8pt; color:#333; line-height:1.35;">
+          <strong>หมายเหตุ</strong> (1) ต้องเป็นแพทย์ซึ่งได้ขึ้นทะเบียนรับใบอนุญาตประกอบวิชาชีพเวชกรรม (2) ให้แสดงว่าเป็นผู้มีร่างกายสมบูรณ์เพียงใด ใบรับรองแพทย์ฉบับนี้ให้ใช้ได้ 1 เดือนนับแต่วันที่ตรวจร่างกาย (3) คำรับรองนี้เป็นการตรวจวินิจฉัยเบื้องต้น และใบรับรองแพทย์นี้ ใช้สำหรับใบอนุญาตขับรถและปฏิบัติหน้าที่เป็นผู้ประจำรถ • แบบฟอร์มนี้ได้รับการรับรองจากมติคณะกรรมการแพทยสภาในการประชุมครั้งที่ 2/2564 วันที่ 4 กุมภาพันธ์ 2564
+        </div>
+      `;
+    }
+
+    const printWin = window.open("", "_blank");
+    if (!printWin) {
+      showToast("เบราว์เซอร์บล็อก Pop-up กรุณาอนุญาต Pop-up แล้วกดพิมพ์อีกครั้ง");
+      return;
+    }
+
+    printWin.document.write(`
+      <!DOCTYPE html>
+      <html lang="th">
+      <head>
+        <meta charset="UTF-8" />
+        <title>${escapeHtml(docTitle)} - ${escapeHtml(pName || "A4")}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          @page {
+            size: A4 portrait;
+            margin: 12mm 15mm;
+          }
+          * {
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            color: #000;
+          }
+          body {
+            margin: 0;
+            padding: 0;
+            background: #e5e7eb;
+          }
+          .no-print-bar {
+            background: #1e3a5f;
+            color: #fff;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+          }
+          .no-print-bar button {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+          }
+          .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 14px auto;
+            background: #fff;
+            padding: 12mm 15mm;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            font-size: 10.5pt;
+            line-height: 1.52;
+          }
+          .doc-header {
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+          }
+          .doc-clinic {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+          }
+          .doc-logo {
+            max-height: 54px;
+            max-width: 90px;
+            object-fit: contain;
+          }
+          .doc-logo-fallback {
+            border: 1.5px solid #000;
+            padding: 4px 8px;
+            text-align: center;
+          }
+          .form-title {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: 700;
+            margin: 8px 0 12px;
+          }
+          .form-body p {
+            margin: 4px 0;
+          }
+          .fill {
+            display: inline-block;
+            border-bottom: 1px dotted #000;
+            padding: 0 6px;
+            font-weight: 600;
+            line-height: 1.3;
+          }
+          .sig-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+          }
+          .sig-box {
+            width: 48%;
+            text-align: center;
+            line-height: 1.65;
+          }
+          .section-box {
+            border: 1px solid #000;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 9.8pt;
+            line-height: 1.45;
+          }
+          .section-box p {
+            margin: 3px 0;
+          }
+          .hist-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9.5pt;
+            margin-top: 2px;
+          }
+          .hist-table td {
+            padding: 1.5px 4px;
+          }
+          @media print {
+            body { background: #fff; }
+            .no-print-bar { display: none !important; }
+            .a4-page {
+              margin: 0;
+              padding: 0;
+              width: 100%;
+              min-height: auto;
+              box-shadow: none;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="no-print-bar">
+          <div>${escapeHtml(docTitle)} — แพทย์ผู้ตรวจ: ${escapeHtml(doctor.name)} (ว.${escapeHtml(doctor.license)})</div>
+          <button onclick="window.print()">🖨️ สั่งพิมพ์เอกสาร (Print)</button>
+        </div>
+        <div class="a4-page">
+          ${bodyHTML}
+        </div>
+        <script>
+          window.onload = function() {
+            setTimeout(function() {
+              window.print();
+            }, 400);
+          };
+        <\/script>
+      </body>
+      </html>
+    `);
+    printWin.document.close();
+  }
+
+  // ==========================================
+  // 6.6 LANDSCAPE PROCEDURE CONSENT FORMS (PAGES 2-14)
+  // ==========================================
+  let selectedConsentKey = "hifu";
+
+  const CONSENT_FORMS_DATA = {
+    hifu: {
+      shortLabel: "HIFU",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการไฮฟู (High-Intensity Focused Ultrasound)",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการทำ HIFU",
+          paragraphs: [
+            "HIFU (High-Intensity Focused Ultrasound) คือ หัตถการทางการแพทย์โดยการใช้คลื่นเสียงความถี่สูง ส่งพลังงานลงลึกไปยังชั้นเนื้อเยื่อใต้ผิวหนัง เพื่อกระตุ้นการสร้างคอลลาเจนใหม่",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพื่อกระชับผิวหน้า กระชับกรอบหน้า แก้ม และเหนียงใต้คาง, เพื่อทำให้ผิวรอบดวงตา หน้าผาก และลำคอแลดูกระชับ, เพื่อกระตุ้นการสร้างคอลลาเจนและอิลาสติน โดยไม่ต้องผ่าตัดและไม่มีแผลเปิด"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การทำ HIFU จะทำโดยแพทย์และใช้เครื่องมือที่ได้มาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "ผิวแดงและอุ่นร้อน: บริเวณที่ทำอาจมีอาการแดงหรือรู้สึกอุ่น ๆ ที่ผิวได้",
+                "อาการบวมตึงหรือเจ็บหน่วง: อาจรู้สึกตึงผิวหรือเจ็บใต้ผิวเล็กน้อยขณะทำ และอาจมีอาการระบมได้",
+                "อาการชาผิวชั่วคราว: ในบางรายอาจรู้สึกชาบริเวณแนวขากรรไกรหรือโหนกแก้ม"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "รอยช้ำหรือรอยเส้นจากหัวยิง HIFU: อาจเกิดขึ้นได้ในรายที่ผิวบอบบาง",
+                "รอยไหม้หรือตุ่มพอง: อาจเกิดขึ้นหากหัวยิงแนบไม่สนิทกับผิว",
+                "การบาดเจ็บต่อเส้นประสาทชั่วคราว: เช่น มุมปากขยับได้ไม่เต็มที่ชั่วคราวจากการโดนเส้นประสาทแขนงเล็ก ๆ โดยสาเหตุอาจเกิดมาจากความหลากหลายของกายวิภาคในแต่ละบุคคล"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้น: ไม่มีระยะพักฟื้น สามารถใช้ชีวิตประจำวัน ทำงาน หรือแต่งหน้าได้ตามปกติทันทีหลังทำเสร็จ",
+            "ระยะเวลาการเห็นผล: มีการสร้างคอลลาเจนใหม่ตามกระบวนการธรรมชาติ โดยตามหลักการจะเริ่มเห็นผลลัพธ์ในช่วง 1-3 เดือนหลังทำ ทั้งนี้ผลลัพธ์ขึ้นอยู่กับสภาพผิว อายุ และการดูแลตัวเองของแต่ละบุคคลโดยไม่อาจคาดหวังผลได้ 100%"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอน ความเสี่ยง ภาวะแทรกซ้อน และการปฏิบัติตัวหลังทำ HIFU เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    botox: {
+      shortLabel: "BOTOX",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการฉีดโบทูลินั่ม ท็อกซิน (Botulinum Toxin)",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการฉีดโบทูลินั่ม ท็อกซิน",
+          paragraphs: [
+            "โบทูลินั่ม ท็อกซิน (Botulinum Toxin Type A) คือ โปรตีนบริสุทธิ์สกัดจากแบคทีเรีย Clostridium botulinum มีฤทธิ์ในการยับยั้งการทำงานของระบบประสาทชั่วคราว ทำให้กล้ามเนื้อบริเวณที่ฉีดคลายตัวลงหรือลดการทำงานลง",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> ลดเลือนริ้วรอยที่เกิดจากการแสดงสีหน้า, ปรับรูปหน้า: เช่น การฉีดลดขนาดกล้ามเนื้อกราม หรือลิฟต์กรอบหน้า (Nefertiti Lift), ลดอาการ Office Syndrome, ลดการทำงานต่อมเหงื่อ: เช่น บริเวณรักแร้ ฝ่ามือ"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การฉีดโบทูลินั่ม ท็อกซิน จะทำโดยแพทย์และใช้ตัวยาที่ได้มาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "รอยแดงหรือรอยเข็ม: บริเวณที่ฉีดอาจมีจุดแดงหรือรอยช้ำ",
+                "อาการตึงหรือปวดหน่วง: อาจรู้สึกตึงบริเวณที่ฉีดหรือปวดศีรษะได้"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "หนังตาตก หรือคิ้วตก: เกิดจากการกระจายตัวของยาไปยังกล้ามเนื้อที่ทำหน้าที่ยกเปลือกตา",
+                "ยิ้มไม่สมส่วน มุมปากตก หรือเคี้ยวอาหารลำบากชั่วคราวจากการที่ยากระจายตัวโดนกล้ามเนื้อดังกล่าว",
+                "อาการปวดศีรษะหรือหน้าแข็งตึงผิดธรรมชาติ ในช่วงสัปดาห์แรกที่ยายังปรับตัวไม่เต็มที่",
+                "การแพ้ยา: เช่น ผื่นคัน บวมแดง หรือหายใจลำบาก",
+                "ดื้อยา: เกิดจากการฉีดตัวยาความถี่สูงเกินไปหรือใช้ปริมาณมากเกินความจำเป็น ทำให้การฉีดในครั้งถัดไปไม่ได้ผลลัพธ์เท่าที่ควร"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้น: ผู้รับบริการสามารถใช้ชีวิตประจำวันได้ตามปกติ แต่งดกดนวดและนอนราบ 3-4 ชั่วโมงหลังฉีด",
+            "ระยะเวลาคงอยู่ของผลลัพธ์: ตัวยาจะออกฤทธิ์เต็มที่ที่ 14-30 วัน และฤทธิ์จะคงอยู่ประมาณ 3-4 เดือน ขึ้นอยู่กับยี่ห้อ ขนาดยา และความสามารถในการขับสารพิษของร่างกายแต่ละบุคคล เมื่อฤทธิ์ยาหมดไป กล้ามเนื้อจะค่อย ๆ กลับสู่สภาพเดิม สามารถกลับมาฉีดซ้ำได้ตามคำแนะนำของแพทย์",
+            "ลดกิจกรรมที่ทำให้เกิดความร้อนหรือที่ทำให้เพิ่มการไหลเวียนของเลือดที่ไปเลี้ยงบริเวณที่ฉีด ในช่วงระยะเวลาที่ยาจะออกฤทธิ์เต็มที่ เพื่อให้ได้เห็นฤทธิ์สูงสุดของตัวยา"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอน ความเสี่ยง ภาวะแทรกซ้อน และการปฏิบัติตัวหลังฉีดโบทูลินั่ม ท็อกซิน เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    filler: {
+      shortLabel: "Filler",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการฉีดสารเติมเต็ม (Filler)",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการฉีด Filler",
+          paragraphs: [
+            "Filler หรือ สารเติมเต็ม คือ สารที่ฉีดใต้ผิวหนัง โดยมีวัตถุประสงค์เพื่อเติมเต็มและแก้ไขความบกพร่อง โดย Filler อาจจะเป็นสารชนิด Hyaluronic Acid, Collagen, หรือสารสังเคราะห์อื่นๆ เช่น Polymethylmethacrylate, PLLA, Calcium Hydroxyapatite เป็นต้น",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพื่อเติมเต็มร่องลึก (เช่น ร่องแก้ม ใต้ตา) หรือปรับรูปหน้าให้ได้สัดส่วน (เช่น คาง ขมับ ริมฝีปาก แก้มส้ม), เพื่อทดแทนคอลลาเจนและไขมันใต้ผิวหนังที่ยุบตัวลงตามวัย ช่วยยกกระชับผิวหน้าทางอ้อม, และเพื่อปรับปรุงคุณภาพผิวและคืนความอ่อนเยาว์ให้แก่ผิวพรรณ"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การฉีด Filler จะทำโดยแพทย์และใช้ผลิตภัณฑ์ที่ได้มาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "อาการบวมแดง รอยช้ำ หรือเจ็บหน่วง: บริเวณที่ฉีดอาจมีอาการบวมตึงหรือรอยช้ำ ซึ่งมักจะดีขึ้นและหายไปเอง",
+                "อาการเป็นก้อนหรือขรุขระชั่วคราว: ในช่วงแรกผิวอาจยังปรับตัวไม่เข้ากับสารเติมเต็ม สามารถนวดเบา ๆ ตามคำแนะนำของแพทย์ได้"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "การอักเสบหรือติดเชื้อ: อาจเกิดขึ้นหากดูแลความสะอาดไม่เพียงพอ / การแพ้สารเติมเต็ม / การเกิดก้อนนูนภายหลังในระยะยาว",
+                "การอุดตันในเส้นเลือด: เกิดจากการฉีดโดนเส้นเลือดหรือสารเติมเต็มไปกดทับเส้นเลือด ทำให้เนื้อเยื่อขาดเลือด อาจเกิดภาวะเนื้อเยื่อตาย หรือในกรณีที่รุนแรงมากอาจส่งผลต่อการมองเห็นได้ หากพบว่ามีอาการเหมือนฟิลเลอร์เข้าเส้นเลือด เช่น ผิวหนังซีดลง เป็นรอยแดงไม่จางลง หรือใช้นิ้วกดลงผิวที่มีรอยแดงแล้วรอยแดงกลับมาช้ามากกว่า 3 วินาที มีตุ่มหนองขึ้น ให้รีบติดต่อแพทย์ทันที"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้นผิวเบื้องต้น: อาการบวมตึงหรือรอยช้ำและสารเติมเต็มจะฟูเซ็ตตัวเข้ากับชั้นผิวประมาณ 2-4 สัปดาห์",
+            "ระยะเวลาคงอยู่ของผลลัพธ์: สารประเภท Hyaluronic Acid จะสลายไปได้เองตามธรรมชาติ ขึ้นอยู่กับยี่ห้อ โมเลกุลของฟิลเลอร์ บริเวณที่ฉีด และระบบเผาผลาญของร่างกายแต่ละบุคคล"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และขอยืนยันว่า ก่อนเข้ารับการรักษา ข้าพเจ้าได้แจ้งความประสงค์ ความคาดหวัง และรูปแบบผลลัพธ์ที่ต้องการต่อแพทย์ผู้รักษาแล้ว และหลังฉีดสารเติมเต็ม ข้าพเจ้าได้มีโอกาสตรวจสอบผลลัพธ์ด้วยตนเอง รวมถึงสอบถามหรือแจ้งข้อกังวลต่อแพทย์แล้ว โดยข้าพเจ้ารับทราบและยืนยันว่า ผลลัพธ์ที่ปรากฏ ณ เวลาที่ประเมินเป็นไปตามความประสงค์และเป็นที่พึงพอใจของข้าพเจ้า ทั้งนี้ ข้าพเจ้ารับทราบว่าผลลัพธ์อาจเปลี่ยนแปลงได้ภายหลัง จากอาการบวม การเปลี่ยนแปลงของเนื้อเยื่อ และกระบวนการฟื้นตัวตามธรรมชาติ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    laser: {
+      shortLabel: "LASER",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการเลเซอร์ (Laser Treatment)",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการทำหัตถการเลเซอร์",
+          paragraphs: [
+            "การทำเลเซอร์โดย Q-Switched Laser, Diode, IPL คือ หัตถการทางการแพทย์ที่ใช้พลังงานแสงยิงเข้าไปโดยมีเป้าหมายเป็นเม็ดสีเมลานิน",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพื่อรักษารอยดำจากสิว, ฝ้า, กระ, จุดด่างดำ หรือรอยคล้ำบนผิวหน้าและผิวกาย หรือเพื่อกระตุ้นการผลัดเซลล์ผิวและกระตุ้นการสร้างคอลลาเจนใหม่ ทำให้สีผิวแลดูกระจ่างใสและสม่ำเสมอยิ่งขึ้น"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การทำเลเซอร์จะทำโดยแพทย์และใช้เครื่องมือที่ได้มาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "รอยแดงและอาการบวมเล็กน้อย: บริเวณที่ยิงเลเซอร์อาจมีอาการแดงหรือบวมตึง ซึ่งมักจะหายไปเองภายในไม่กี่ชั่วโมงถึง 1-2 วัน",
+                "สะเก็ดบาง ๆ: ในจุดที่มีการยิงเม็ดสีเข้ม อาจเกิดสะเก็ดสีน้ำตาลเข้มขนาดเล็ก ซึ่งจะหลุดลอกออกไปเองภายใน 3-7 วัน"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "รอยดำหลังการอักเสบ: อาจเกิดขึ้นได้โดยเฉพาะในผู้ที่มีเม็ดสีผิวเข้มง่าย, โดนแดดหลังทำทันที หรือผิวเกิดการอักเสบ หากไม่มีการป้องกันการเกิดรอยดำซ้ำด้วยกลไกอื่นๆ อาจทำให้เกิดรอยดำซ้ำกลับมาได้",
+                "รอยด่างขาว: การสูญเสียเม็ดสีชั่วคราวหรือถาวร บริเวณที่ได้รับพลังงานเลเซอร์สูงเกินไป",
+                "การติดเชื้อหรือแผลเป็น: อาจเกิดขึ้นหากดูแลแผลไม่สะอาดหรือไปแกะสะเก็ดจนเกิดแผลอักเสบ"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้นผิวเบื้องต้น: รอยแดงจะหายไปภายใน 1-3 วัน สะเก็ดบาง ๆ จะหลุดลอกหมดภายใน 5-7 วัน (สามารถแต่งหน้าทาครีมกันแดดกลบรอยได้ตามปกติเมื่อแผล/สะเก็ดหลุดแล้ว)",
+            "ระยะเวลาการเห็นผลและการรักษาต่อเนื่อง: รอยดำจะค่อย ๆ จางลงใน 2-4 สัปดาห์ หลังการทำแต่ละครั้ง การรักษารอยดำหรือฝ้า กระ มักจะต้องทำต่อเนื่อง เช่น ทุก 2-4 สัปดาห์ จำนวน 3-5 ครั้งขึ้นไป หรือตามดุลพินิจของแพทย์ เพื่อผลลัพธ์ที่ชัดเจนและคงทน"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอน ความเสี่ยง ภาวะแทรกซ้อน และการปฏิบัติตัวหลังทำเลเซอร์รอยดำเป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    pn: {
+      shortLabel: "PN/Skin Booster",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการฉีดฟื้นฟูผิว (Polynucleotide / Skin Booster)",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการทำหัตถการ",
+          paragraphs: [
+            "คือ หัตถการทางการแพทย์โดยการใช้ยา เช่น DNA จากปลา, Hyaluronic Acid, Collagen, วิตามิน หรือยาลดการสร้างเม็ดสี",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพิ่มความชุ่มชื้นผิว ลดความแห้งกร้าน / ช่วยลดการสร้างเม็ดสีเมลานิน / กระตุ้นการซ่อมแซมและสร้างคอลลาเจน: กระตุ้นกระบวนการสร้างเนื้อเยื่อและเซลล์ผิวใหม่"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้หัตถการดังกล่าวจะทำโดยแพทย์และใช้ผลิตภัณฑ์ที่ได้มาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "ตุ่มนูนจากการเดินยา",
+                "อาจเกิดรอยแดง ช้ำ เขียว หรือมีเลือดออกใต้ผิวหนังได้"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "การแพ้สารหรือตัวยา: อาการคัน ผื่นแดง หรือลมพิษ จากการแพ้ส่วนประกอบในตัวยา หรือมีโอกาสถึงขั้นแพ้รุนแรงได้",
+                "การติดเชื้ออักเสบ: อาจเกิดขึ้นได้หากดูแลรักษาความสะอาดแผลไม่ดีพอ หรือสัมผัสสิ่งสกปรกหลังทำ",
+                "ตุ่มนูนค้างนาน: ในรายที่ผิวตอบสนองต่อตัวยาช้า อาจทำให้เห็นตุ่มยาหรือก้อนเล็กใต้ผิวหนังนานกว่าปกติ"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้น: ตุ่มนูนจากตัวยา และรอยแดงจะค่อยๆ ดีขึ้น โดยระยะเวลาขึ้นอยู่กับกระบวนการสมานแผลของแต่ละบุคคล",
+            "ผลลัพธ์ของการรักษาขึ้นอยู่กับสภาพผิว การตอบสนองของร่างกาย และการดูแลตนเองของแต่ละบุคคล ไม่อาจคาดหวังผลได้ 100%"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอน ความเสี่ยง ภาวะแทรกซ้อน และการปฏิบัติตัวหลังทำหัตถการฉีดฟื้นฟูผิว เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    acne: {
+      shortLabel: "Acne",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการโปรแกรมรักษาสิว",
+      signerRight: "ผู้ให้บริการ",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของโปรแกรมรักษาสิว",
+          paragraphs: [
+            "ประกอบด้วยกระบวนการทางการแพทย์ ได้แก่ การกดสิว, การฉีดยาลดการอักเสบ, การมาส์กหน้า และการใช้ยาทาต่อเนื่องที่บ้าน"
+          ],
+          bullets: [
+            "การกดสิว: เพื่อกำจัดหัวสิวอุดตัน ป้องกันไม่ให้พัฒนาไปเป็นสิวอักเสบขนาดใหญ่",
+            "การฉีดยาลดการอักเสบ: เพื่อลดอาการบวม แดง และยุบหัวสิวอักเสบ ลดโอกาสการเกิดแผลเป็นลึก",
+            "การมาส์กหน้า: เพื่อปลอบประโลมผิว ลดการระคายเคืองหลังการกดสิวหรือทำหัตถการ",
+            "การให้ยารักษาสิวกลับไปทาที่บ้าน: เพื่อควบคุมความมันส่วนเกิน ยับยั้งเชื้อแบคทีเรีย และป้องกันการเกิดสิวใหม่ในระยะยาว"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้โปรแกรมรักษาสิวจะดำเนินการด้วยความระมัดระวังและใช้ผลิตภัณฑ์ที่ได้มาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "รอยแดงและอาการบวม: บริเวณที่กดสิวหรือฉีดยาอาจมีรอยแดงหรือบวมซึ่งมักจะยุบและหายเอง",
+                "รอยช้ำ: บริเวณที่ฉีดยาหรือกดสิวอาจเกิดรอยช้ำจากเข็มขนาดเล็ก ซึ่งจะจางลงได้เอง"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "รอยดำหรือรอยแดงหลังการอักเสบ: รอยคล้ำหรือรอยแดงบริเวณที่เคยเป็นสิวหรือถูกกดออก สามารถจางลงได้เองหรือใช้เลเซอร์ร่วมรักษา",
+                "การติดเชื้อแบคทีเรียหรือสิวอักเสบซ้ำซ้อน: อาจเกิดขึ้นได้หากผิวสัมผัสกับสิ่งสกปรก หรือแกะเกาแผลหลังทำ",
+                "ผิวแห้ง แดง หรือลอกเป็นขุย: จากการใช้ยาทาละลายสิว/ยารักษาสิวที่บ้านในปริมาณที่มากเกินไป",
+                "แผลเป็นหลุมหรือแผลเป็นนูน: ในกรณีที่เป็นสิวอักเสบเรื้อรังรุนแรง หรือมีการแกะเกาหัวสิวด้วยตนเอง"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัวและติดตามผล",
+          bullets: [
+            "ระยะพักฟื้นเบื้องต้น: รอยแดงจากการกดสิวและอาการบวมจะค่อย ๆ ดีขึ้นและหายไปเอง สามารถใช้ชีวิตประจำวันได้ตามปกติ",
+            "ระยะเวลาการเห็นผลและการรักษาต่อเนื่อง: การรักษาสิวเป็นกระบวนการที่ต้องใช้ความต่อเนื่อง โดยทั่วไปแพทย์จะนัดติดตามอาการและทำความสะอาดผิว/กดสิวซ้ำทุก 1-2 สัปดาห์ จนกว่าสภาพผิวจะดีขึ้นและสิวลดลง ทั้งนี้ผลลัพธ์ขึ้นอยู่กับสภาพผิว อายุ และการดูแลตัวเองของแต่ละบุคคลโดยไม่อาจคาดหวังผลได้ 100%"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอนการทำ การกดสิว ฉีดยา มาส์กหน้า และการใช้ยาทาที่บ้าน ความเสี่ยง ภาวะแทรกซ้อน และวิธีการปฏิบัติตัวเป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    isotret_horiz: {
+      shortLabel: "Isotretinoin",
+      title: "หนังสือแสดงความยินยอมรับการรักษาด้วยยารับประทาน Isotretinoin",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการใช้ยา Isotretinoin",
+          paragraphs: [
+            "เพื่อรักษาอาการสิวอักเสบรุนแรง, เพื่อลดการทำงานของต่อมไขมัน ลดโอกาสการเกิดแผลเป็นรุนแรง"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "เนื่องจาก Isotretinoin เป็นยาควบคุมพิเศษ ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง (มักสัมพันธ์กับขนาดของยา):",
+              bullets: [
+                "ผิวแห้งและริมฝีปากแห้งแตก: เป็นอาการที่พบได้เกือบทุกราย อาจมีอาการตาแห้งหรือจมูกแห้งร่วมด้วย",
+                "ผิวไวต่อแสงแดด: ผิวหนังจะบางลงและระคายเคืองจากแสงแดดได้ง่ายขึ้น",
+                "อาการปวดเมื่อยกล้ามเนื้อหรือข้อต่อ: อาจเกิดขึ้นได้ในผู้ที่ออกกำลังกายหนักหรือใช้งานร่างกายมาก"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อนที่สำคัญและต้องระมัดระวังเป็นพิเศษ:",
+              bullets: [
+                "ผลต่อทารกในครรภ์: ห้ามตั้งครรภ์เด็ดขาดในระหว่างที่รับประทานยาและหลังหยุดยาอย่างน้อย 1 เดือน เนื่องจากยามีฤทธิ์ทำให้ทารกพิการแต่กำเนิดอย่างรุนแรง",
+                "ผลต่อการทำงานของตับและระดับไขมันในเลือด: ตัวยาอาจทำให้ค่าเอนไซม์ตับหรือระดับไขมันในเลือดสูงขึ้น",
+                "ผลด้านอารมณ์และจิตใจ: ในบางรายอาจมีรายงานความรู้สึกซึมเศร้า วิตกกังวล หรืออารมณ์แปรปรวน หากมีอาการผิดปกติควรแจ้งแพทย์ทันที"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "วิธีปฏิบัติตัวระหว่างและหลังการรับประทานยา & ข้อควรงดเว้น",
+          bullets: [
+            "รับประทานยาตามขนาดและเวลาที่แพทย์กำหนดอย่างเคร่งครัด ห้ามแบ่งยาให้ผู้อื่นรับประทานเด็ดขาด / ทาลิปมัน มอยส์เจอไรเซอร์ และครีมกันแดดทุกวัน",
+            "การคุมกำเนิด (สำหรับผู้หญิง): ต้องใช้วิธีคุมกำเนิดที่มีประสิทธิภาพอย่างเคร่งครัดตลอดระยะเวลาที่ทานยาและต่อเนื่องไปอีกอย่างน้อย 1 เดือนหลังจากหยุดยา **หากสงสัยว่ามีการตั้งครรภ์ ต้องหยุดยาและรีบปรึกษาแพทย์ทันที**",
+            "ห้ามบริจาคโลหิต ระหว่างทานยาและหลังหยุดยาอย่างน้อย 1 เดือน / งดเลเซอร์ลอกหน้าหรือแว็กซ์ผิว อย่างน้อย 1-3 เดือน / งดดื่มเครื่องดื่มแอลกอฮอล์",
+            "ระยะเวลาการรักษาขึ้นอยู่กับความรุนแรงของสิวและการตอบสนองของร่างกาย ไม่อาจคาดหวังผลลัพธ์ได้ 100%"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอนการรักษา ความเสี่ยง ภาวะแทรกซ้อน (โดยเฉพาะความเสี่ยงเรื่องการตั้งครรภ์และผลต่อตับ) และวิธีการปฏิบัติตัวระหว่างรับประทานยา Isotretinoin เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    co2: {
+      shortLabel: "Fractional CO2",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการ Fractional CO2 Laser",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการทำ Fractional CO2 Laser",
+          paragraphs: [
+            "คือ หัตถการเลเซอร์พลังงานสูงที่ลงสู่ชั้นผิวหนังแท้ เพื่อสร้างความร้อนและเกิดแผลขนาดเล็ก กระตุ้นให้เกิดกระบวนการผลัดเซลล์ผิวเก่าและเร่งการสร้างคอลลาเจนและอีลาสตินใหม่ขึ้นมาทดแทน",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพื่อรักษาหลุมสิว รอยแผล ให้ผิวเรียบเนียนขึ้น, ปรับปรุงพื้นผิวและโครงสร้างผิว"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การทำ Fractional CO2 Laser จะทำโดยแพทย์และเครื่องมือแพทย์ที่ได้รับมาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "อาการแดงและร้อนผ่าว: ผิวหน้าจะมีอาการแดงจัดและรู้สึกร้อนผ่าวคล้ายโดนแดดเผาในช่วงแรก",
+                "สะเก็ดเล็ก ๆ ทั่วใบหน้า: จะเกิดสะเก็ดสีน้ำตาลเข้มขนาดเล็กมากตามจุดที่ยิงเลเซอร์ ซึ่งจะค่อย ๆ แห้งและหลุดลอกออกไปเอง",
+                "อาการบวมตึง: อาจมีอาการบวมเล็กน้อยบริเวณรอบดวงตาหรือแก้ม"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "รอยดำหลังการอักเสบ: รอยคล้ำบริเวณที่ทำเลเซอร์ ซึ่งมักเกิดจากการโดนแดดหลังทำหรือผิวเกิดการอักเสบ",
+                "การติดเชื้อแบคทีเรียหรือเริม: อาจเกิดขึ้นหากแผลไม่สะอาด หรือในผู้ที่มีประวัติเป็นโรคเริมบริเวณใบหน้า",
+                "รอยด่างขาว หรือรอยแผลเป็น: มักเกิดในผู้ที่มีความเสี่ยงต่อการเกิดแผลเป็นนูน (Keloid) หรือผิวตอบสนองต่อความร้อนผิดปกติ"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้น: อาการแดงและร้อนผ่าวจะค่อย ๆ ดีขึ้น สะเก็ดเล็ก ๆ จะค่อย ๆ หลุดลอกประมาณ 1-2 สัปดาห์ สามารถแต่งหน้าบางเบาหรือทาครีมกันแดดกลบรอยได้หลังจากสะเก็ดหลุดลอกหมดแล้ว",
+            "ระยะเวลาการเห็นผลและการรักษาต่อเนื่อง: หลังสะเก็ดหลุดกระบวนการสร้างคอลลาเจนใต้ผิวจะดำเนินต่อเนื่องไปอีก 1-3 เดือน จึงจะเห็นผลลัพธ์ ทั้งนี้ผลลัพธ์ขึ้นอยู่กับสภาพผิว อายุ และการดูแลตัวเองของแต่ละบุคคลโดยไม่อาจคาดหวังผลได้ 100% และมักจะต้องทำต่อเนื่องตามดุลพินิจของแพทย์"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอนการทำ ความเสี่ยง ภาวะแทรกซ้อน และวิธีการปฏิบัติตัวหลังทำ Fractional CO2 Laser เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    biostim: {
+      shortLabel: "Biostimulator",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการฉีดสารกระตุ้นคอลลาเจน (Biostimulator)",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการฉีด Biostimulator",
+          paragraphs: [
+            "Biostimulator สารกระตุ้นการสร้างคอลลาเจน เช่น PLLA, CaHA หรือ PDLLA คือ หัตถการที่มีวัตถุประสงค์เพื่อกระตุ้นกระบวนการซ่อมแซมตัวเองของร่างกาย และกระตุ้นการสร้างเส้นใยคอลลาเจนและอีลาสตินตามธรรมชาติอย่างค่อยเป็นค่อยไป",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพื่อฟื้นฟูโครงสร้างผิว ให้มีความกระชับ ยืดหยุ่น, ปรับปรุงคุณภาพผิวที่หย่อนคล้อย"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การฉีด Biostimulator จะทำโดยแพทย์และใช้ผลิตภัณฑ์ที่ได้มาตรฐาน อย. แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "อาการบวม แดง ช้ำ หรือเจ็บตึง: บริเวณที่ฉีดอาจมีอาการบวมจากตัวยาหรือรอยช้ำจากเข็มได้",
+                "อาการเป็นก้อนเล็ก ๆ ในช่วงแรก"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "การอักเสบหรือติดเชื้อ: อาจเกิดขึ้นหากดูแลความสะอาดแผลไม่ดีพอหลังทำ",
+                "การเกิดก้อนนูนหรือพังผืดใต้ผิวหนัง",
+                "การอุดตันของเส้นเลือด: เกิดจากการที่ยาเข้าไปอุดตันในเส้นเลือด ทำให้เลือดไปเลี้ยงไม่เพียงพอ จนเกิดเนื้อตายในบริเวณผิวหนัง หรือหากอุดตันบริเวณหลอดเลือดที่เข้าไปเลี้ยงบริเวณดวงตา อาจสูญเสียการมองเห็นได้",
+                "การแพ้ยา: อาจมีอาการแพ้ยา/มีอาการแพ้ยาขั้นรุนแรงได้"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้น: อาการบวมหรือรอยช้ำจะค่อยๆ ดีขึ้น โดยระยะเวลาขึ้นอยู่กับกระบวนการสมานแผลของแต่ละบุคคล",
+            "ระยะเวลาการเห็นผลจะไม่ได้เกิดขึ้นทันที ขึ้นอยู่กับกระบวนการฟื้นฟูผิวจากกลไกธรรมชาติของร่างกายแต่ละบุคคล และไม่อาจคาดหวังผลได้ 100%"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอน ความเสี่ยง ภาวะแทรกซ้อน และการปฏิบัติตัวหลังทำ Biostimulator เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    subcision: {
+      shortLabel: "Subcision",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการ Subcision",
+      signerRight: "ผู้ให้คำปรึกษา",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการทำหัตถการ Subcision",
+          paragraphs: [
+            "Subcision คือ หัตถการทางการแพทย์เพื่อรักษาหลุมสิว (Acne Scars) รอยแผลเป็นยุบตัว หรือริ้วรอยลึก โดยแพทย์จะใช้เข็มสอดเข้าไปใต้ผิวหนังเพื่อตัดทำลายเส้นใยพังผืด (Fibrous Bands) ที่ดึงรั้งผิวบริเวณนั้นเอาไว้ให้ยุบตัวลง เพื่อคลายแรงดึงรั้งใต้ผิวหนัง โดยคาดหวังตามหลักการซ่อมแซมผิว และเพื่อกระตุ้นกระบวนการสร้างคอลลาเจนใหม่ (Collagen Remodeling) ใต้ผิวหนัง"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "หัตถการ Subcision มีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "อาการบวม แดง และช้ำ: บริเวณที่ทำหัตถการอาจมีรอยเข็ม อาการบวม หรือรอยช้ำจากเลือดออกใต้ผิวหนัง",
+                "อาการเจ็บหรือตึงผิว: อาจรู้สึกตึงหรือเจ็บหน่วง ๆ บริเวณที่ทำหลังยาชาหมดฤทธิ์ สามารถบรรเทาได้ด้วยยาแก้ปวด"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "การติดเชื้อ: อาจเกิดขึ้นได้หากดูแลรักษาความสะอาดแผลไม่ดีพอ",
+                "รอยดำหรือรอยแดงหลังการอักเสบ: หากมีอาการ ปวด บวม แดง ร้อน เป็นหนอง หรือมีอาการผิดปกติอื่นๆ ให้รีบติดต่อแพทย์ทันที",
+                "เลือดคั่งใต้ผิวหนังขนาดใหญ่: หากมีเส้นเลือดฝอยฉีกขาดมาก อาจเกิดก้อนเลือดคั่งใต้ผิวหนัง",
+                "แผลเป็นนูน (Keloid / Hypertrophic Scar): ในผู้ป่วยที่มีความเสี่ยงหรือมีประวัติเป็นแผลเป็นนูนได้ง่าย",
+                "ผลการรักษาไม่เป็นไปตามคาดหวัง: เนื่องจากโครงสร้างผิวของแต่ละบุคคลตอบสนองต่อการสร้างคอลลาเจนแตกต่างกัน บางรายอาจต้องทำร่วมกับหัตถการอื่น (เช่น Laser, Filler, หรือ Microneedling) เพื่อให้เห็นผลลัพธ์ที่ชัดเจนยิ่งขึ้นตามหลักการ"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะเวลาในการเห็นผลและการรักษาต่อเนื่อง: หากสภาพร่างกายของผู้เข้ารับบริการสามารถสร้าง / ซ่อมแซมเนื้อเยื่อ คอลลาเจน และอื่นๆ ได้อย่างมีประสิทธิภาพสามารถเห็นความเปลี่ยนแปลงได้หลัง 4-8 สัปดาห์",
+            "ทั้งนี้ผลลัพธ์ขึ้นอยู่กับสภาพผิว อายุ และการดูแลตัวเองของแต่ละบุคคลโดยไม่อาจคาดหวังผลได้ 100%"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอน ความเสี่ยง ภาวะแทรกซ้อน และการปฏิบัติตัวหลังทำ Subcision เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    hair: {
+      shortLabel: "กำจัดขน",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการเลเซอร์กำจัดขน",
+      signerRight: "ผู้ให้บริการ",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการทำเลเซอร์กำจัดขน",
+          paragraphs: [
+            "การกำจัดขนด้วยพลังงานแสงหรือเลเซอร์ เช่น Nd:YAG, Diode คือ หัตถการทางการแพทย์ที่ใช้แสงเลเซอร์ส่งผ่านลงไปทำลายเซลล์ต้นกำเนิดรากขน (Hair Follicle) บริเวณที่ต้องการกำจัด",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพื่อชะลอการเจริญเติบโตของเส้นขนใหม่ ทำให้เส้นขนบางลง อ่อนนุ่มลง และหลุดร่วงไปในที่สุด"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การทำเลเซอร์กำจัดขนจะทำโดยแพทย์ และใช้เครื่องมือที่ได้มาตรฐาน แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "รอยแดงและอาการบวมเล็กน้อย: บริเวณรูขุมขนอาจมีอาการบวมแดงหลังทำ",
+                "ความรู้สึกอุ่นหรือเจ็บ: ระหว่างทำอาจรู้สึกอุ่นร้อนหรือเจ็บ สามารถใช้เจลเย็นช่วยบรรเทาได้"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อน",
+              bullets: [
+                "รอยดำหรือรอยขาวหลังการอักเสบ: การเปลี่ยนแปลงของสีผิว มักเกิดขึ้นในผู้ที่เพิ่งโดนแดดจัดมา หรือมีเม็ดสีผิวเข้มง่าย",
+                "ตุ่มพองหรือแผลไหม้ตื้น ๆ: อาจเกิดขึ้นได้หากผิวมีความร้อนสะสมหรือมีการตากแดดก่อนทำ",
+                "การอักเสบของรูขุมขน: อาจพบได้หากผิวสัมผัสกับสิ่งสกปรกหรือเหงื่ออับชื้นหลังทำเลเซอร์"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ข้อควรงดเว้นและระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ข้อควรงดเว้นหลังการทำเลเซอร์เส้นขน: ห้ามถอน แว็กซ์ หรือใช้แหนบดึงรากขนเด็ดขาด ระหว่างการรักษา หากจำเป็นสามารถใช้การโกนเบา ๆ ได้หลังจากผ่านไป 3-5 วัน เพื่อให้รากขนยังคงอยู่ในตำแหน่งที่เลเซอร์สามารถเข้ามาทำลายได้ในครั้งถัดไป",
+            "ระยะพักฟื้น: มีอาการบวมแดงเล็กน้อย สามารถใช้ชีวิตประจำวันได้ตามปกติทันที",
+            "ระยะเวลาการเห็นผลและการรักษาต่อเนื่อง: เส้นขนบริเวณที่ทำจะค่อย ๆ หลุดร่วงออกไปเองหลังทำ เนื่องจากเส้นขนของมนุษย์มีวงจรการเจริญเติบโตที่แตกต่างกัน การกำจัดขนให้ได้ผลลัพธ์ที่ดีที่สุดจึงจำเป็นต้องทำต่อเนื่อง โดยเว้นระยะห่างทุก ๆ 4-6 สัปดาห์ หรือตามคำแนะนำของแพทย์"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอนการทำ ความเสี่ยง ภาวะแทรกซ้อน และวิธีการปฏิบัติตัวหลังทำเลเซอร์กำจัดขนเป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    mole: {
+      shortLabel: "กำจัดติ่งเนื้อ/ไฝ/ขี้แมลงวัน",
+      title: "หนังสือแสดงความยินยอมรับการทำหัตถการกำจัดติ่งเนื้อ ขี้แมลงวัน หรือไฝ",
+      signerRight: "ผู้ให้บริการ",
+      sections: [
+        {
+          heading: "วัตถุประสงค์ของการกำจัดติ่งเนื้อ ขี้แมลงวัน หรือไฝ",
+          paragraphs: [
+            "คือ หัตถการทางการแพทย์เพื่อกำจัดรอยโรคหรือเนื้องอกผิวหนังชนิดไม่ร้ายแรง (Benign Skin Lesions) ด้วยเครื่องเลเซอร์ CO2, เครื่องจี้ไฟฟ้า",
+            "<strong>เป้าหมายและผลลัพธ์ที่คาดหวัง:</strong> เพื่อกำจัดไฝ ขี้แมลงวัน หรือติ่งเนื้อที่เป็นจุดเด่นหรือรบกวนความงามบนใบหน้าและร่างกาย, เพื่อป้องกันการเสียดสี การระคายเคือง หรือการอักเสบซ้ำซาก เช่น ติ่งเนื้อบริเวณซอกคอ รักแร้ หรือขอบเสื้อผ้า"
+          ]
+        },
+        {
+          heading: "ความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+          intro: "แม้การกำจัดติ่งเนื้อ ไฝ หรือขี้แมลงวัน จะเป็นหัตถการที่ทำโดยแพทย์ แต่ผู้รับบริการรับทราบและเข้าใจว่าอาจมีความเสี่ยงและภาวะแทรกซ้อนที่อาจเกิดขึ้นได้ ดังนี้:",
+          subGroups: [
+            {
+              subTitle: "1. อาการข้างเคียง",
+              bullets: [
+                "รอยแดงและแผลหลุมตื้น ๆ: บริเวณที่กำจัดออกจะมีแผลสดหรือสะเก็ดสีน้ำตาลเข้ม และจะมีรอยแดงอยู่ชั่วคราวหลังสะเก็ดหลุด",
+                "อาการเจ็บตึงหรือคันเล็กน้อยขณะแผลกำลังสมานตัว"
+              ]
+            },
+            {
+              subTitle: "2. ภาวะแทรกซ้อนที่อาจเกิดขึ้นได้",
+              bullets: [
+                "รอยดำหลังการอักเสบ หรือรอยด่างขาว: มักเกิดขึ้นหากโดนแดดจัดหลังทำหรือผิวสร้างเม็ดสีตอบสนองต่อความร้อน",
+                "การติดเชื้อแบคทีเรีย: อาจเกิดขึ้นหากแผลไม่สะอาด หรือไปสัมผัสโดนสิ่งสกปรก",
+                "แผลเป็นนูนหรือแผลเป็นหลุม: อาจเกิดขึ้นได้ในผู้ที่มีประวัติเป็นแผลเป็นนูนง่าย หรือรอยโรคมีขนาดใหญ่และลึกมาก",
+                "การกลับมาเป็นซ้ำ: ในกรณีของไฝหรือขี้แมลงวันที่รากมีความลึกมาก อาจมีโอกาสเติบโตกลับมาใหม่ได้"
+              ]
+            }
+          ]
+        },
+        {
+          heading: "ระยะเวลาในการรักษาตัว",
+          bullets: [
+            "ระยะพักฟื้นและหลุดลอกของสะเก็ด: สะเก็ดแผลจะแห้งและหลุดลอกออกเอง สามารถแต่งหน้าได้หลังจากสะเก็ดหลุดแล้ว",
+            "ระยะเวลาการฟื้นตัวของสีผิว: รอยแดงบริเวณที่ทำจะค่อย ๆ จางลงและกลมกลืนกับสีผิว ขึ้นอยู่กับสภาพผิวและการป้องกันแดดของแต่ละบุคคล"
+          ]
+        }
+      ],
+      ackText: "ข้าพเจ้าได้อ่าน ทำความเข้าใจ และได้รับคำอธิบายจากแพทย์/เจ้าหน้าที่ถึงวัตถุประสงค์ ขั้นตอนการทำ ความเสี่ยง ภาวะแทรกซ้อน และวิธีการปฏิบัติตัวหลังกำจัดติ่งเนื้อ/ไฝ เป็นอย่างดีแล้ว ข้าพเจ้ามีโอกาสได้ซักถามข้อสงสัยและได้รับการชี้แจงจนเป็นที่พอใจ จึงลงลายมือชื่อไว้เป็นหลักฐานด้วยความสมัครใจ"
+    },
+    minor: {
+      shortLabel: "ผู้ปกครอง (เด็ก < 20 ปี)",
+      title: "หนังสือแสดงความยินยอมของผู้ปกครองให้ผู้เยาว์รับการทำหัตถการทางการแพทย์",
+      isMinorForm: true
+    }
+  };
+
+  function openConsentLandscapeModal() {
+    if (selectedPatientObj && selectedPatientObj.PhoneNumber) {
+      document.getElementById("consentPhone").value = selectedPatientObj.PhoneNumber;
+    }
+    if (selectedPatientObj && (selectedPatientObj.AgeOnCard || selectedPatientObj.DOB)) {
+      const agePart = selectedPatientObj.AgeOnCard ? `${selectedPatientObj.AgeOnCard} ปี` : "";
+      const dobPart = selectedPatientObj.DOB ? ` (${selectedPatientObj.DOB})` : "";
+      document.getElementById("minorAgeDob").value = `${agePart}${dobPart}`.trim();
+    }
+    renderConsentTypeGrid();
+    document.getElementById("consentLandscapeModal").classList.remove("hidden");
+  }
+
+  function closeConsentLandscapeModal() {
+    document.getElementById("consentLandscapeModal").classList.add("hidden");
+  }
+
+  function renderConsentTypeGrid() {
+    const grid = document.getElementById("consentTypeGrid");
+    grid.innerHTML = Object.entries(CONSENT_FORMS_DATA).map(([key, item]) => {
+      const isSelected = key === selectedConsentKey;
+      return `
+        <button type="button" onclick="selectConsentType('${key}')"
+          class="text-left p-2.5 rounded-xl border transition cursor-pointer ${
+            isSelected
+              ? "border-2 border-[#065f46] bg-[#ecfdf5] text-[#065f46] font-bold"
+              : "border-[#dcd8d0] bg-white hover:bg-[#f7f6f2] text-[#2b2b2b]"
+          }">
+          <div class="text-xs leading-snug">${escapeHtml(item.shortLabel)}</div>
+        </button>
+      `;
+    }).join("");
+
+    document.getElementById("minorGuardianFields").classList.toggle("hidden", selectedConsentKey !== "minor");
+  }
+
+  function selectConsentType(key) {
+    selectedConsentKey = key;
+    renderConsentTypeGrid();
+  }
+
+  function printConsentLandscape() {
+    const branch = BRANCHES[currentBranch];
+    const formDef = CONSENT_FORMS_DATA[selectedConsentKey];
+    const pName = document.getElementById("pName").value.trim();
+    const pCID = document.getElementById("pCID").value.trim();
+    const pPhone = document.getElementById("consentPhone").value.trim();
+    const advisor = document.getElementById("consentAdvisorSelect").value.trim();
+    const dt = getThaiDateParts();
+    const shortDate = `${dt.day}/${dt.month}/${dt.year}`;
+
+    const buildSingleConsentCopy = () => {
+      if (formDef.isMinorForm) {
+        const gName = document.getElementById("guardianName").value.trim();
+        const gCID = document.getElementById("guardianCID").value.trim();
+        const gRel = document.getElementById("guardianRelation").value;
+        const gPhone = document.getElementById("guardianPhone").value.trim();
+        const gAddr = document.getElementById("guardianAddress").value.trim();
+        const minorAgeDob = document.getElementById("minorAgeDob").value.trim();
+        const otherProc = document.getElementById("minorOtherProc").value.trim();
+
+        const checkedVals = Array.from(document.querySelectorAll(".minor-proc-chk:checked")).map(c => c.value);
+        const chk = (val) => checkedVals.includes(val) ? "☑" : "☐";
+
+        return `
+          <div class="c-copy">
+            <div>
+              <div class="c-title">${escapeHtml(formDef.title)}</div>
+              <div class="c-meta-right">วันที่ <span class="u-fill">${escapeHtml(dt.day)}</span> เดือน <span class="u-fill">${escapeHtml(dt.month)}</span> พ.ศ. <span class="u-fill">${escapeHtml(dt.year)}</span></div>
+              <div class="c-line">ชื่อสถานพยาบาล: <span class="u-fill" style="min-width:210px;">${escapeHtml(branch.nameTh)}</span></div>
+
+              <div class="c-sec-head">ข้อมูลผู้ปกครอง (ผู้ให้ความยินยอม)</div>
+              <div class="c-line">ข้าพเจ้า (นาย/นาง/นางสาว) <span class="u-fill" style="min-width:220px;">${escapeHtml(gName)}</span></div>
+              <div class="c-line">เลขประจำตัวประชาชน: <span class="u-fill" style="min-width:140px;">${escapeHtml(gCID)}</span></div>
+              <div class="c-line">ความสัมพันธ์กับผู้เยาว์: &nbsp;${gRel === "บิดา" ? "☑" : "☐"} บิดา &nbsp;&nbsp;${gRel === "มารดา" ? "☑" : "☐"} มารดา &nbsp;&nbsp;${gRel === "ผู้ใช้อำนาจปกครองตามกฎหมาย" ? "☑" : "☐"} ผู้ใช้อำนาจปกครองตามกฎหมาย</div>
+              <div class="c-line">ที่อยู่ปัจจุบัน: <span class="u-fill" style="min-width:265px;">${escapeHtml(gAddr)}</span></div>
+              <div class="c-line">เบอร์โทรศัพท์ติดต่อ: <span class="u-fill" style="min-width:160px;">${escapeHtml(gPhone)}</span></div>
+
+              <div class="c-sec-head">ข้อมูลผู้เยาว์ (ผู้รับบริการที่อายุต่ำกว่า 20 ปี)</div>
+              <div class="c-line">ข้าพเจ้าเป็นผู้ปกครองโดยชอบด้วยกฎหมายของ (นาย/นางสาว) <span class="u-fill" style="min-width:155px;">${escapeHtml(pName)}</span></div>
+              <div class="c-line">อายุ/วันเกิด: <span class="u-fill" style="min-width:110px;">${escapeHtml(minorAgeDob)}</span> &nbsp;เลขประจำตัวประชาชน: <span class="u-fill" style="min-width:115px;">${escapeHtml(pCID)}</span></div>
+
+              <div class="c-sec-head">รายละเอียดการให้ความยินยอม</div>
+              <div class="c-para">ข้าพเจ้าในฐานะผู้ปกครองตามกฎหมาย ตกลงให้ความยินยอม ให้บุตร/ผู้เยาว์ในปกครองของข้าพเจ้า เข้ารับการตรวจวินิจฉัย รับคำปรึกษา และทำหัตถการทางการแพทย์/ความงาม จากแพทย์และบุคลากรทางการแพทย์ของสถานพยาบาล ดังรายการต่อไปนี้:</div>
+              <div class="c-chk-list">
+                <div>${chk("filler")} หัตถการฉีดสารเติมเต็ม (Filler)</div>
+                <div>${chk("botox")} หัตถการฉีดโบทูลินั่ม ท็อกซิน (Botulinum Toxin)</div>
+                <div>${chk("subcision")} หัตถการตัดพังผืดหลุมสิว (Subcision)</div>
+                <div>${chk("laser")} หัตถการเลเซอร์ผิวหนัง / เลเซอร์รอยดำ / เลเซอร์กำจัดขน / เลเซอร์หลุมสิว (Fractional CO2)</div>
+                <div>${chk("meso")} หัตถการฉีดบำรุงผิว / Mesotherapy / Skin Booster / Polynucleotide (PN) / Biostimulator</div>
+                <div>${chk("hifu")} หัตถการยกกระชับผิว HIFU</div>
+                <div>${chk("mole")} หัตถการกำจัดติ่งเนื้อ / ขี้แมลงวัน / ไฝ</div>
+                <div>${chk("other")} อื่น ๆ (โปรดระบุ): <span class="u-fill" style="min-width:180px;">${escapeHtml(otherProc)}</span></div>
+              </div>
+
+              <div class="c-sec-head">การรับทราบข้อมูล ความเสี่ยง และการปฏิบัติ</div>
+              <div class="c-para">ข้าพเจ้าขอรับรองว่า:</div>
+              <ol class="c-ol">
+                <li><strong>ได้รับคำอธิบายและการชี้แจง:</strong> แพทย์หรือเจ้าหน้าที่ของคลินิกได้อธิบายถึงวัตถุประสงค์ ขั้นตอนการทำ ประโยชน์ ความเสี่ยง ผลข้างเคียง ภาวะแทรกซ้อนที่อาจเกิดขึ้น รวมถึงระยะเวลาในการพักฟื้นและการปฏิบัติตัวหลังทำ ให้ข้าพเจ้าและผู้เยาว์ฟังจนเข้าใจอย่างละเอียดครบถ้วนแล้ว</li>
+                <li><strong>สิทธิ์ในการซักถาม:</strong> ข้าพเจ้าและผู้เยาว์ได้รับโอกาสในการซักถามข้อสงสัย และได้รับการตอบคำถามจนเป็นที่พอใจแล้ว</li>
+                <li><strong>ความยินยอมในการดูแลหลังทำ:</strong> ข้าพเจ้าตกลงจะดูแลและสนับสนุนให้ผู้เยาว์ในปกครองปฏิบัติตัวตามคำแนะนำของแพทย์อย่างเคร่งครัด รวมถึงยินยอมให้แพทย์พิจารณาให้การรักษาพยาบาลฉุกเฉินในกรณีที่จำเป็น</li>
+              </ol>
+              <div class="c-para" style="margin-top:2px;">ข้าพเจ้าได้อ่านและเข้าใจข้อความในหนังสือแสดงความยินยอมฉบับนี้โดยตลอดแล้ว เห็นว่าถูกต้องตรงตามเจตนาทุกประการ จึงได้ลงลายมือชื่อไว้เป็นหลักฐานต่อหน้าพยานด้วยความสมัครใจ</div>
+            </div>
+
+            <div class="c-sig-3">
+              <div>
+                <div>ลงชื่อ ....................................... ผู้ปกครอง</div>
+                <div>(${escapeHtml(gName) || "......................................."})</div>
+              </div>
+              <div>
+                <div>ลงชื่อ ....................................... ผู้เยาว์</div>
+                <div>(${escapeHtml(pName) || "......................................."})</div>
+              </div>
+              <div>
+                <div>ลงชื่อ ....................................... แพทย์/พยาน</div>
+                <div>(${escapeHtml(advisor) || "......................................."})</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const sectionsHTML = formDef.sections.map(sec => {
+        let inner = `<div class="c-sec-head">${escapeHtml(sec.heading)}</div>`;
+        if (sec.paragraphs) {
+          inner += sec.paragraphs.map(p => `<div class="c-para">${p}</div>`).join("");
+        }
+        if (sec.intro) {
+          inner += `<div class="c-para">${escapeHtml(sec.intro)}</div>`;
+        }
+        if (sec.subGroups) {
+          inner += sec.subGroups.map(sg => `
+            <div class="c-sub-head">${escapeHtml(sg.subTitle)}</div>
+            <ul class="c-ul">${sg.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          `).join("");
+        }
+        if (sec.bullets) {
+          inner += `<ul class="c-ul">${sec.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`;
+        }
+        return inner;
+      }).join("");
+
+      return `
+        <div class="c-copy">
+          <div>
+            <div class="c-title">${escapeHtml(formDef.title)}</div>
+            <div class="c-meta-right">วันที่: <span class="u-fill">${escapeHtml(dt.day)}</span> เดือน <span class="u-fill">${escapeHtml(dt.month)}</span> พ.ศ. <span class="u-fill">${escapeHtml(dt.year)}</span></div>
+            <div class="c-line">ชื่อ-นามสกุลผู้รับบริการ: <span class="u-fill" style="min-width:230px;">${escapeHtml(pName)}</span></div>
+            <div class="c-line">
+              เบอร์โทรศัพท์ติดต่อ: <span class="u-fill" style="min-width:110px;">${escapeHtml(pPhone)}</span>
+              &nbsp;เลขประจำตัวประชาชน: <span class="u-fill" style="min-width:115px;">${escapeHtml(pCID)}</span>
+            </div>
+
+            ${sectionsHTML}
+
+            <div class="c-ack">${escapeHtml(formDef.ackText)}</div>
+          </div>
+
+          <div class="c-sig-2">
+            <div>
+              <div>ลงชื่อ ............................................... ผู้รับบริการ</div>
+              <div>( ${escapeHtml(pName) || "..............................................."} )</div>
+              <div>วันที่: ${escapeHtml(shortDate)}</div>
+            </div>
+            <div>
+              <div>ลงชื่อ ............................................... ${escapeHtml(formDef.signerRight || "ผู้ให้คำปรึกษา")}</div>
+              <div>( ${escapeHtml(advisor) || "..............................................."} )</div>
+              <div>วันที่: ${escapeHtml(shortDate)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    const printWin = window.open("", "_blank");
+    if (!printWin) {
+      showToast("เบราว์เซอร์บล็อก Pop-up กรุณาอนุญาต Pop-up แล้วกดพิมพ์อีกครั้ง");
+      return;
+    }
+
+    printWin.document.write(`
+      <!DOCTYPE html>
+      <html lang="th">
+      <head>
+        <meta charset="UTF-8" />
+        <title>${escapeHtml(formDef.title)} - ${escapeHtml(pName || "A4 แนวนอน")}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+        <style>
+          @page {
+            size: A4 landscape;
+            margin: 5mm 6mm;
+          }
+          * {
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            color: #000;
+          }
+          body {
+            margin: 0;
+            padding: 0;
+            background: #e5e7eb;
+          }
+          .no-print-bar {
+            background: #065f46;
+            color: #fff;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+          }
+          .no-print-bar button {
+            background: #fff;
+            color: #065f46;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+          }
+          .a4-sheet {
+            width: 297mm;
+            height: 210mm;
+            margin: 12px auto;
+            background: #fff;
+            padding: 5mm 6mm;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: stretch;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+          }
+          .cut-line-vertical {
+            border-left: 1px dashed #9ca3af;
+            margin: 0 4mm;
+            height: 100%;
+          }
+          .c-copy {
+            width: 138mm;
+            height: 199mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 7.45pt;
+            line-height: 1.24;
+          }
+          .c-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 9.2pt;
+            margin-bottom: 2px;
+          }
+          .c-meta-right {
+            text-align: right;
+            font-size: 7.5pt;
+            margin-bottom: 1px;
+          }
+          .c-line {
+            margin-bottom: 1.5px;
+            font-size: 7.6pt;
+          }
+          .u-fill {
+            display: inline-block;
+            border-bottom: 1px dotted #000;
+            padding: 0 4px;
+            font-weight: 600;
+            line-height: 1.15;
+          }
+          .c-sec-head {
+            font-weight: 700;
+            font-size: 7.8pt;
+            margin-top: 3px;
+            margin-bottom: 1px;
+          }
+          .c-sub-head {
+            font-weight: 600;
+            margin-top: 1.5px;
+          }
+          .c-para {
+            text-align: justify;
+            margin-bottom: 1.5px;
+          }
+          .c-ul {
+            margin: 0 0 1.5px 14px;
+            padding: 0;
+            list-style-type: none;
+          }
+          .c-ul li::before {
+            content: "- ";
+            margin-left: -8px;
+          }
+          .c-ul li {
+            margin-bottom: 0.5px;
+          }
+          .c-ol {
+            margin: 1px 0 2px 15px;
+            padding: 0;
+          }
+          .c-chk-list {
+            margin: 1px 0 2px 8px;
+            font-size: 7.1pt;
+            line-height: 1.22;
+          }
+          .c-ack {
+            margin-top: 3px;
+            text-indent: 18px;
+            font-weight: 600;
+            font-size: 7.3pt;
+          }
+          .c-sig-2 {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin-top: 6px;
+            padding: 0 4px;
+            font-size: 7.4pt;
+            line-height: 1.45;
+          }
+          .c-sig-3 {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin-top: 6px;
+            font-size: 6.8pt;
+            line-height: 1.4;
+          }
+
+          @media print {
+            body { background: #fff; }
+            .no-print-bar { display: none !important; }
+            .a4-sheet {
+              margin: 0;
+              padding: 0;
+              width: 285mm;
+              height: 198mm;
+              box-shadow: none;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="no-print-bar">
+          <div>${escapeHtml(formDef.title)} — ขนาด A4 แนวนอน (แบ่งซ้าย-ขวา 2 ฉบับ)</div>
+          <button onclick="window.print()">🖨️ สั่งพิมพ์ใบยินยอม (Print)</button>
+        </div>
+
+        <div class="a4-sheet">
+          ${buildSingleConsentCopy()}
+          <div class="cut-line-vertical"></div>
+          ${buildSingleConsentCopy()}
+        </div>
+
+        <script>
+          window.onload = function() {
+            setTimeout(function() {
+              window.print();
+            }, 400);
+          };
+        <\/script>
+      </body>
+      </html>
+    `);
+    printWin.document.close();
+  }
+
+  // ==========================================
+  // 7. OPEN NEW TAB & PRINT A4 LANDSCAPE (LEFT & RIGHT COPIES)
+  // ==========================================
+  function openPrintTab() {
+    const branch = BRANCHES[currentBranch];
+    const hn = document.getElementById("pHN").value.trim();
+    const name = document.getElementById("pName").value.trim();
+    const cid = document.getElementById("pCID").value.trim();
+    const address = document.getElementById("pAddress").value.trim();
+    const dateTime = document.getElementById("receiptDateTime").value.trim();
+    const receiptNoInput = document.getElementById("receiptNo");
+    const receiptNo = receiptNoInput.value.trim();
+    const courseStart = document.getElementById("courseStart").value.trim();
+    const courseExpire = document.getElementById("courseExpire").value.trim();
+
+    if (currentBranch === "seacon" && !receiptNo) {
+      receiptNoInput.classList.add("border-red-500", "bg-red-50");
+      receiptNoInput.focus();
+      showToast("สาขาซีคอนฯ กรุณากรอกเลขที่ใบเสร็จ (NO.) ก่อนพิมพ์");
+      return;
+    }
+    if (currentBranch === "seacon" && receiptNo) {
+      localStorage.setItem("clinic_seacon_last_no", receiptNo);
+    }
+
+    const validItems = receiptItems.filter(i => i.code || i.name || i.price !== 0);
+    const total = validItems.reduce((sum, i) => sum + (i.price * i.qty), 0);
+    const deposit = Number(document.getElementById("depositAmount").value) || 0;
+    const depositDate = document.getElementById("depositDate").value.trim();
+    const net = Math.max(0, total - deposit);
+
+    const buildReceiptHTML = () => {
+      const rowsHTML = validItems.map(item => `
+        <tr>
+          <td style="width:16%;">${escapeHtml(item.code)}</td>
+          <td style="width:44%;">${escapeHtml(item.name)}</td>
+          <td style="width:14%; text-align:right;">${item.price.toLocaleString()}</td>
+          <td style="width:10%; text-align:center;">${item.qty}</td>
+          <td style="width:16%; text-align:right;">${(item.price * item.qty).toLocaleString()}</td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="receipt-copy">
+          <!-- TOP HEADER -->
+          <div class="r-header">
+            <div class="r-clinic">
+              <div class="r-logo-wrap">
+                <img src="${branch.logoUrl}" alt="${branch.brandEn}" class="r-logo-img"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="r-logo-box" style="display:none;">
+                  <div class="r-logo-main">${branch.brandEn}</div>
+                  <div class="r-logo-sub">${branch.brandSub}</div>
+                </div>
+              </div>
+              <div class="r-clinic-info">
+                <div class="r-clinic-name">${branch.nameTh}</div>
+                <div>${branch.phone}</div>
+                <div style="white-space:pre-line;">${branch.address}</div>
+              </div>
+            </div>
+
+            <div class="r-title-area">
+              ${receiptNo ? `
+                <div class="r-no-box">
+                  <div class="barcode">*${escapeHtml(receiptNo)}*</div>
+                  <div class="r-no-text">NO. ${escapeHtml(receiptNo)}</div>
+                </div>
+              ` : ""}
+              <div class="r-doc-title">ใบเสร็จรับเงิน</div>
+              <div class="r-hn-box">
+                ${hn ? `<div class="barcode">*${escapeHtml(hn)}*</div>` : ""}
+                <div class="r-hn-text">HN: ${escapeHtml(hn)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PATIENT INFO -->
+          <div class="r-patient-grid">
+            <div class="r-p-left">
+              <div><span class="lbl">ชื่อ:</span> <span>${escapeHtml(name)}</span></div>
+              <div><span class="lbl">ที่อยู่:</span> <span>${escapeHtml(address)}</span></div>
+            </div>
+            <div class="r-p-right">
+              <div><span class="lbl">CID:</span> <span>${escapeHtml(cid)}</span></div>
+              <div><span class="lbl">วันที่-เวลา:</span> <span>${escapeHtml(dateTime)}</span></div>
+            </div>
+          </div>
+
+          <div class="r-disclaimer">*เอกสารฉบับนี้มิใช่ใบสั่งจ่ายยา ห้ามนำไปใช้ซื้อยาเองโดยอ้างว่าเป็นคำสั่งยาจากแพทย์*</div>
+
+          <!-- ITEMS TABLE -->
+          <div class="r-table-wrap">
+            <table class="r-table">
+              <thead>
+                <tr>
+                  <th style="width:16%; text-align:left;">รหัส</th>
+                  <th style="width:44%; text-align:left;">รายการ</th>
+                  <th style="width:14%; text-align:right;">ราคาต่อหน่วย</th>
+                  <th style="width:10%; text-align:center;">จำนวน</th>
+                  <th style="width:16%; text-align:right;">ราคารวม</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHTML}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SUMMARY & DEPOSIT -->
+          <div class="r-summary-row">
+            <div class="r-deposit-date">
+              ${deposit > 0 || depositDate ? `วันที่โอนมัดจำ: <strong>${escapeHtml(depositDate)}</strong>` : ""}
+            </div>
+            <table class="r-sum-table">
+              <tr>
+                <td class="sum-lbl">รวมสุทธิ:</td>
+                <td class="sum-val" style="font-size:11.5pt; font-weight:700;">${total.toLocaleString()}</td>
+              </tr>
+              <tr>
+                <td class="sum-lbl">มัดจำ:</td>
+                <td class="sum-val">${deposit > 0 ? deposit.toLocaleString() : "0"}</td>
+              </tr>
+              <tr>
+                <td class="sum-lbl">หลังหักมัดจำ:</td>
+                <td class="sum-val" style="font-weight:700;">${net.toLocaleString()}</td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- TERMS & CONDITIONS (10 ITEMS) -->
+          <div class="r-terms">
+            <div class="r-terms-title">ข้อตกลงการรับบริการ</div>
+            <ol>
+              <li>โปรแกรมนี้ไม่สามารถแลกเปลี่ยนเป็นเงินสดได้</li>
+              <li>ในกรณีที่ผู้รับบริการยังไม่ได้ใช้บริการภายในระยะเวลา 7 วัน นับจากวันที่ผู้รับบริการได้ชำระเงิน (โดยนับวันที่ชำระเงินเป็นวันที่ 1) ให้คลินิกเต็มจำนวน กรณีชำระค่าบริการผ่านบัตรเครดิต ทางคลินิกมีสิทธิ์หักค่าธรรมเนียมการใช้บัตรเครดิตได้</li>
+              <li>สัญญาฉบับนี้เป็นโปรแกรมเฉพาะบุคคล ไม่สามารถโอนสิทธิ์ให้ผู้อื่นหรือขอคืนเงินได้ หากแต่สามารถปรับเปลี่ยนโปรแกรมให้เหมาะสมได้โดยขึ้นอยู่กับดุลยพินิจแพทย์ ยกเว้นมีปัญหาด้านสุขภาพ ไม่สามารถรับบริการต่อได้โดยยืนยันจากแพทย์ โดยจะคืนเงินให้หักจากการคำนวณค่าบริการราคาเต็มของหัตถการที่ได้ใช้บริการไปแล้ว</li>
+              <li>ในกรณีที่ยังชำระค่าบริการไม่ครบ แล้วขาดการติดต่อหรือไม่เข้ารับบริการเกิน 6 เดือน ถือว่าหมดอายุคอร์สทันที ยกเว้นชำระครบตามจำนวน ต้องเข้ารับบริการภายใน 1 ปี หากหมดระยะเวลาถือว่าหมดอายุคอร์สทันที
+                <span class="course-dates">เริ่มคอร์ส <strong>${escapeHtml(courseStart)}</strong> &nbsp; วันหมดอายุ <strong>${escapeHtml(courseExpire)}</strong></span>
+              </li>
+              <li>ผู้รับบริการต้องแจ้งให้แพทย์ทราบถึงปัญหาสุขภาพ ประวัติการรักษา การแพ้ยา ทุกครั้งที่เข้ารับบริการ และผู้รับบริการจะไม่เรียกร้องเอาผิดให้คลินิกต้องรับผิดชอบ เนื่องจากผลกระทบจากโปรแกรม หรือฟ้องร้องทั้งคดีแพ่งและอาญา หรือวิธีใดก็ตามให้คลินิกหรือแพทย์ได้รับความเสียหาย</li>
+              <li>ผู้รับบริการต้องปฏิบัติตามคำแนะนำของแพทย์อย่างสม่ำเสมอ</li>
+              <li>ผู้รับบริการได้รับทราบและเข้าใจดี โดยปราศจากข้อสงสัยจากการรักษาทางการแพทย์รวมถึงเลเซอร์ว่า ไม่สามารถรับประกันได้ และเข้าใจว่าผลการรักษาไม่อาจเป็นไปตามที่ผู้รับบริการคาดหวัง</li>
+              <li>ผู้รับบริการเข้าใจดีว่าการรับบริการนี้เป็นความยินยอมและสมัครใจโดยไม่ได้ถูกบังคับหลอกลวง หรือเข้าใจผิดในสาระสำคัญของการตรวจรักษา</li>
+              <li>คลินิกขอสงวนสิทธิ์ในการบริการเฉพาะที่ระบุไว้ในสัญญาฉบับนี้เท่านั้น</li>
+              <li>สัญญานี้ไม่สามารถปรับเปลี่ยน เปลี่ยนแปลง ขูดลบ แก้ไขได้ มิฉะนั้นจะถือว่าเป็นโมฆะ</li>
+            </ol>
+            <div class="r-sign-note">
+              สัญญาฉบับนี้ทำขึ้นสองฉบับ โดยทั้งสองฝ่ายได้อ่านแล้วรับทราบเข้าใจข้อความถูกต้องตรงกัน จึงได้ลงลายมือชื่อ และถือกันไว้คนละฉบับ เพื่อใช้เป็นพยานหลักฐานในการเข้ารับบริการ
+            </div>
+            <div class="r-signatures">
+              <div>ผู้ชำระเงิน/ผู้ใช้บริการ ...........................................</div>
+              <div>ผู้รับเงิน ...........................................</div>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    const printWin = window.open("", "_blank");
+    if (!printWin) {
+      showToast("เบราว์เซอร์บล็อก Pop-up กรุณาอนุญาต Pop-up แล้วกดพิมพ์อีกครั้ง");
+      return;
+    }
+
+    printWin.document.write(`
+      <!DOCTYPE html>
+      <html lang="th">
+      <head>
+        <meta charset="UTF-8" />
+        <title>ใบเสร็จรับเงิน - ${escapeHtml(name || hn || "A4 แนวนอน")}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Libre+Barcode+39&display=swap" rel="stylesheet">
+        <style>
+          @page {
+            size: A4 landscape;
+            margin: 6mm 6mm;
+          }
+          * {
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            color: #000;
+          }
+          body {
+            margin: 0;
+            padding: 0;
+            background: #e5e7eb;
+          }
+          .no-print-bar {
+            background: #1f2937;
+            color: #fff;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+          }
+          .no-print-bar button {
+            background: #10b981;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+          }
+          .a4-sheet {
+            width: 297mm;
+            height: 210mm;
+            margin: 12px auto;
+            background: #fff;
+            padding: 6mm 6mm;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: stretch;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+          }
+          .cut-line-vertical {
+            border-left: 1px dashed #9ca3af;
+            margin: 0 4mm;
+            height: 100%;
+          }
+          .receipt-copy {
+            width: 138mm;
+            height: 198mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 8.2pt;
+            line-height: 1.25;
+          }
+          .r-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 4px;
+          }
+          .r-clinic {
+            display: flex;
+            gap: 6px;
+            align-items: flex-start;
+            max-width: 60%;
+          }
+          .r-logo-wrap {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .r-logo-img {
+            max-height: 44px;
+            max-width: 72px;
+            object-fit: contain;
+          }
+          .r-logo-box {
+            border: 1.5px solid #000;
+            padding: 3px 5px;
+            text-align: center;
+            min-width: 54px;
+            flex-shrink: 0;
+          }
+          .r-logo-main {
+            font-weight: 700;
+            font-size: 8.8pt;
+            letter-spacing: 0.4px;
+          }
+          .r-logo-sub {
+            font-size: 6.5pt;
+            letter-spacing: 1.2px;
+          }
+          .r-clinic-info {
+            font-size: 7.3pt;
+            line-height: 1.22;
+          }
+          .r-clinic-name {
+            font-weight: 700;
+            font-size: 8.8pt;
+          }
+          .r-title-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            gap: 2px;
+          }
+          .r-doc-title {
+            font-size: 13pt;
+            font-weight: 700;
+            line-height: 1.1;
+          }
+          .r-hn-box, .r-no-box {
+            text-align: center;
+            line-height: 1;
+          }
+          .barcode {
+            font-family: 'Libre Barcode 39', cursive;
+            font-size: 18pt;
+            line-height: 0.85;
+          }
+          .r-hn-text, .r-no-text {
+            font-size: 7pt;
+            font-weight: 700;
+          }
+          .r-patient-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+            font-size: 7.8pt;
+            gap: 6px;
+          }
+          .r-p-left { width: 58%; }
+          .r-p-right { width: 42%; }
+          .lbl { font-weight: 700; }
+          .r-disclaimer {
+            text-align: right;
+            font-size: 6.6pt;
+            font-style: italic;
+            margin-top: 2px;
+          }
+          .r-table-wrap {
+            border: 1px solid #000;
+            height: 62mm;
+            overflow: hidden;
+          }
+          table.r-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.9pt;
+          }
+          table.r-table th {
+            border-bottom: 1px solid #000;
+            padding: 3px 4px;
+            font-weight: 700;
+            background: #f9fafb;
+            font-size: 7.5pt;
+          }
+          table.r-table td {
+            padding: 2.5px 4px;
+            vertical-align: top;
+          }
+          .r-summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+          }
+          .r-deposit-date {
+            font-size: 7.6pt;
+            padding-top: 4px;
+            padding-left: 10%;
+          }
+          table.r-sum-table {
+            border-collapse: collapse;
+            width: 44%;
+            font-size: 8pt;
+          }
+          table.r-sum-table td {
+            border: 1px solid #000;
+            border-top: none;
+            padding: 2px 5px;
+          }
+          .sum-lbl { font-weight: 700; width: 50%; }
+          .sum-val { text-align: right; width: 50%; }
+          .r-terms {
+            font-size: 6.35pt;
+            line-height: 1.22;
+            margin-top: 3px;
+          }
+          .r-terms-title {
+            font-weight: 700;
+            font-size: 7.2pt;
+            margin-bottom: 1px;
+          }
+          .r-terms ol {
+            margin: 1px 0 3px 13px;
+            padding: 0;
+          }
+          .r-terms li {
+            margin-bottom: 1px;
+          }
+          .course-dates {
+            display: block;
+            margin-top: 1px;
+            font-size: 7.1pt;
+          }
+          .r-sign-note {
+            text-align: center;
+            font-size: 6.3pt;
+            margin-top: 3px;
+          }
+          .r-signatures {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 0 4px;
+            font-size: 7.3pt;
+            font-weight: 600;
+          }
+
+          @media print {
+            body { background: #fff; }
+            .no-print-bar { display: none !important; }
+            .a4-sheet {
+              margin: 0;
+              padding: 0;
+              width: 285mm;
+              height: 196mm;
+              box-shadow: none;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="no-print-bar">
+          <div>ตัวอย่างใบเสร็จรับเงินขนาด A4 แนวนอน (แบ่งซ้าย-ขวา 2 ฉบับ) — ตรวจสอบความเรียบร้อยก่อนสั่งพิมพ์</div>
+          <button onclick="window.print()">🖨️ สั่งพิมพ์ออกเครื่องพิมพ์ (Print)</button>
+        </div>
+
+        <div class="a4-sheet">
+          ${buildReceiptHTML()}
+          <div class="cut-line-vertical"></div>
+          ${buildReceiptHTML()}
+        </div>
+
+        <script>
+          window.onload = function() {
+            setTimeout(function() {
+              window.print();
+            }, 400);
+          };
+        <\/script>
+      </body>
+      </html>
+    `);
+    printWin.document.close();
+  }
+
+  // ==========================================
+  // 8. UTILITIES
+  // ==========================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const box = document.getElementById("toastBox");
+    box.textContent = msg;
+    box.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      box.classList.add("hidden");
+    }, 2600);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+</script>
+</body>
+</html>
